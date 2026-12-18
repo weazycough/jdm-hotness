@@ -1,0 +1,38 @@
+{
+  "name": "JDM Hotness \u2014 Japanese Domestic Market Vehicle Specialist",
+  "short_name": "JDM Hotness",
+  "description": "Owner-operated JDM and right-hand-drive import workshop in Colorado Springs, Colorado. Repair, maintenance, diesel service and rare parts sourcing.",
+  "start_url": "/",
+  "scope": "/",
+  "id": "/",
+  "lang": "en-US",
+  "icons": [
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#0a0a0b",
+  "background_color": "#0a0a0b",
+  "display": "standalone"
+}

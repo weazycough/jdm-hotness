@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://jdmhotness.com/</loc>
+    <lastmod>2026-09-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://jdmhotness.com/images/jdm_og_preview.jpg</image:loc>
+      <image:title>JDM Hotness - Japanese Domestic Market vehicle specialist</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jdmhotness.com/images/r32pose.jpg</image:loc>
+      <image:title>Nissan Skyline R32 posed for a photo</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jdmhotness.com/images/mr2.jpg</image:loc>
+      <image:title>Toyota MR2</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jdmhotness.com/images/firetruck.jpg</image:loc>
+      <image:title>Japanese import fire truck</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jdmhotness.com/images/evo3.jpg</image:loc>
+      <image:title>Mitsubishi Lancer Evolution III</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jdmhotness.com/images/r32rb.jpg</image:loc>
+      <image:title>RB engine bay of a Nissan Skyline R32</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jdmhotness.com/images/v8tinker.jpg</image:loc>
+      <image:title>V8 engine being worked on in the shop</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jdmhotness.com/images/az1overlook.jpg</image:loc>
+      <image:title>Mazda AZ-1 parked at a mountain overlook</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jdmhotness.com/images/ontop.jpg</image:loc>
+      <image:title>JDM import parked on high ground</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jdmhotness.com/images/threewide.jpg</image:loc>
+      <image:title>Three JDM imports lined up three wide</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jdmhotness.com/images/mitsu.jpg</image:loc>
+      <image:title>Mitsubishi JDM import</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jdmhotness.com/images/beat.jpg</image:loc>
+      <image:title>Honda Beat kei roadster</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jdmhotness.com/images/zuki.jpg</image:loc>
+      <image:title>Suzuki JDM import</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://jdmhotness.com/videos</loc>
+    <lastmod>2026-09-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jdmhotness.com/estimate</loc>
+    <lastmod>2026-09-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jdmhotness.com/images/jdm_og_preview.jpg</image:loc>
+      <image:title>JDM Hotness - request an estimate for JDM and RHD import service</image:title>
+    </image:image>
+  </url>
+</urlset>

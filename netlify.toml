@@ -1,0 +1,82 @@
+# ---------------------------------------------------------------------------
+# netlify.toml — jdmhotness.com
+#
+# The site is plain static HTML with no build step, so there is nothing here
+# to compile. This file exists for the security response headers below.
+#
+# Netlify serves /404.html automatically, with a real 404 status code, for any
+# path that doesn't match a file. No redirect rule is needed for it.
+# ---------------------------------------------------------------------------
+
+[build]
+  publish = "."
+  command = ""
+
+
+# ---------------------------------------------------------------------------
+# Security headers, applied to every response.
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+
+  [headers.values]
+    # Stop browsers from guessing a file's type from its contents.
+    X-Content-Type-Options = "nosniff"
+
+    # Legacy clickjacking guard. Modern browsers use the frame-ancestors
+    # directive in the CSP below; this covers the old ones.
+    X-Frame-Options = "SAMEORIGIN"
+
+    # Send the full URL to same-origin destinations, origin only to HTTPS
+    # cross-origin ones, and nothing at all when downgrading to HTTP.
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+    # Nothing on this site needs any of these, so nothing gets them — except
+    # the video players on /videos, which get autoplay, encrypted-media and
+    # fullscreen for the Instagram and YouTube (nocookie) embeds only.
+    Permissions-Policy = 'accelerometer=(), autoplay=(self "https://www.instagram.com" "https://www.youtube-nocookie.com"), camera=(), display-capture=(), encrypted-media=(self "https://www.instagram.com" "https://www.youtube-nocookie.com"), fullscreen=(self "https://www.instagram.com" "https://www.youtube-nocookie.com"), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()'
+
+    # Force HTTPS for a year. Remove "preload" if you don't intend to submit
+    # the domain to the HSTS preload list — the directive is harmless without
+    # submission, but it is a commitment once you do submit.
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+    # Content Security Policy.
+    #
+    #   'unsafe-inline' in script-src is required: every page's JavaScript
+    #   lives in an inline <script> block. Swapping to per-script hashes would
+    #   mean regenerating this file on every edit, so it is a deliberate
+    #   trade-off rather than an oversight. The only third-party JavaScript is
+    #   Instagram's embed.js on /videos, allowed by exact host below.
+    #
+    #   frame-src allows the two video players on /videos: Instagram reels and
+    #   YouTube via youtube-nocookie.com (the privacy-enhanced player). A
+    #   YouTube embed pasted with the plain youtube.com domain will be blocked
+    #   — switch it to youtube-nocookie.com rather than loosening this.
+    #
+    #   'unsafe-inline' in style-src is required for the inline <style> blocks
+    #   and the handful of inline style attributes.
+    #
+    #   fonts.googleapis.com serves the font CSS; fonts.gstatic.com serves the
+    #   font files the CSS then references. Both are needed.
+    #
+    #   data: in img-src covers the SVG speed stripe, the noise texture and the
+    #   favicon, all of which are inlined as data URIs.
+    #
+    #   connect-src 'self' covers the estimate form's AJAX POST to "/", which
+    #   is how Netlify Forms receives the submission.
+    #
+    # If something on the site stops working after deploying this, comment out
+    # the Content-Security-Policy line first — it is the only header here
+    # strict enough to break a page.
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.instagram.com; frame-src https://www.instagram.com https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+
+
+# ---------------------------------------------------------------------------
+# The backup folder of pre-optimization originals is not part of the site.
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/images/_originals/*"
+
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
