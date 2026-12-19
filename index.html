@@ -2279,16 +2279,33 @@
       }
     }
     .hero-bottom .hero-cta-row .secondary {
+      position: relative;
+      isolation: isolate;
       font-size: .72rem;
       letter-spacing: .12em;
       color: var(--bone);
-      border: 1px solid rgba(255, 255, 255, .82);
+      border: 2px solid transparent;
       padding: 9px 16px;
-      background: rgba(10, 10, 11, .45);
+      background: transparent;
       text-shadow: 0 2px 10px rgba(0, 0, 0, .96);
+    }
+    .hero-bottom .hero-cta-row .secondary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: rgba(10, 10, 11, .45);
+      border: 2px solid rgba(255, 255, 255, .82);
+      clip-path: var(--notch);
+      transition: background .2s ease, border-color .2s ease;
+      pointer-events: none;
     }
     .hero-bottom .hero-cta-row .secondary:hover {
       color: #fff;
+      border-color: transparent;
+      background: transparent;
+    }
+    .hero-bottom .hero-cta-row .secondary:hover::before {
       border-color: var(--red);
       background: rgba(210, 13, 36, .18);
     }
@@ -2441,12 +2458,31 @@
         letter-spacing: -.01em;
       }
     }
-    /* Phones only (<=720px): lift the artwork 32px so the red sun sits closer under
-       JDM HOTNESS. The art has ~18% empty black above the sun, so a modest, even gap remains.
+    /* Phones only (<=720px): anchor the hero artwork directly below the title and reserve
+       matching breathing room above the red sun and below the road wisps, independent of
+       viewport height so shorter phone screens never crowd text into the illustration.
        Tablets (721-960px) and desktops keep their previous artwork position. */
     @media (max-width: 720px) {
+      .hero {
+        min-height: 0;
+      }
+      .hero .hero-content {
+        min-height: 0;
+        justify-content: flex-start;
+        padding-top: 38px;
+        padding-bottom: 48px;
+      }
+      .watermark-slot {
+        mix-blend-mode: lighten;
+      }
       .watermark-slot img {
-        top: calc(47% - 32px);
+        top: calc(var(--nav-h) + 74px - 8.4vw);
+        transform: none;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .hero-bottom {
+        margin-top: calc(67.8vw + 72px);
       }
     }
   </style>
