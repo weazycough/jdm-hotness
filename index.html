@@ -842,7 +842,6 @@
     .card.feature { grid-column: span 8; grid-row: span 2; aspect-ratio: 1 / 1; }
 
     .card:hover {
-      transform: translateY(-4px);
       border-color: var(--red);
     }
     .card .frame {
@@ -1979,8 +1978,8 @@
       background: transparent;
       border: 0;
       overflow: visible;
-      transition: transform .3s cubic-bezier(.2,.7,.2,1), filter .3s ease;
-      filter: drop-shadow(5px 5px 0 rgba(236,236,234,.28));
+      transition: filter .3s ease;
+      filter: drop-shadow(5px 5px 0 rgba(236,236,234,.28)) drop-shadow(0 0 0 rgba(255,34,68,0));
     }
     .card .frame {
       border: 2px solid #8a8a92;
@@ -2035,8 +2034,8 @@
       flex: 0 0 auto;
     }
     .card:hover, .card:focus-within {
-      transform: translate(-3px, -3px);
-      filter: drop-shadow(6px 6px 0 var(--red)) drop-shadow(0 0 14px var(--red-glow));
+      transform: none;
+      filter: drop-shadow(5px 5px 0 rgba(236,236,234,.28)) drop-shadow(0 0 14px var(--red-glow));
     }
     .card:hover .frame, .card:focus-within .frame { border-color: var(--red); }
     .card:hover .nameplate, .card:focus-within .nameplate { border-top-color: var(--red); background: rgba(10,10,11,.95); }
