@@ -431,33 +431,6 @@
         radial-gradient(ellipse at 50% 40%, #1a0608 0%, #0a0a0b 55%, #050506 100%);
     }
 
-    /* Sunburst rays */
-    /* The wrapper is hero-sized and never moves, so the radial fade stays put
-       while the rays spin inside it. Masking the <svg> itself would spin the
-       fade along with the rays. */
-    .sunburst-wrap {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      -webkit-mask-image: radial-gradient(ellipse farthest-side at 50% 52%,
-        #000 0%, #000 45%, rgba(0,0,0,.5) 75%, transparent 100%);
-      mask-image: radial-gradient(ellipse farthest-side at 50% 52%,
-        #000 0%, #000 45%, rgba(0,0,0,.5) 75%, transparent 100%);
-    }
-    .sunburst {
-      position: absolute;
-      left: 50%; top: 52%;
-      transform: translate(-50%, -50%);
-      /* 200vmax ensures rays extend past every edge of the hero
-         at any rotation angle, on any aspect ratio. */
-      width: 200vmax;
-      height: 200vmax;
-      pointer-events: none;
-      opacity: .55;
-      animation: sun-rotate 90s linear infinite;
-    }
-    @keyframes sun-rotate { to { transform: translate(-50%, -50%) rotate(360deg); } }
-
     /* Horizon road grid */
     .horizon {
       position: absolute;
@@ -478,24 +451,6 @@
       mask-image: linear-gradient(to top, #000 30%, transparent 100%);
       -webkit-mask-image: linear-gradient(to top, #000 30%, transparent 100%);
     }
-
-    /* Vertical kanji column on the right */
-    .kanji-rail {
-      position: absolute;
-      right: clamp(12px, 3vw, 36px);
-      top: 50%;
-      transform: translateY(-50%);
-      writing-mode: vertical-rl;
-      font-family: var(--jp);
-      font-weight: 700;
-      letter-spacing: .35em;
-      color: var(--red);
-      opacity: .5;
-      font-size: clamp(10px, 1vw, 13px);
-      text-transform: none;
-      mix-blend-mode: screen;
-    }
-    .kanji-rail span { display: inline-block; }
 
     .hero-content {
       position: relative;
@@ -588,31 +543,6 @@
       height: 100%;
       object-fit: cover;
       object-position: center 62%;
-    }
-
-    /* Scroll cue */
-    .scroll-cue {
-      position: absolute;
-      left: 50%;
-      bottom: 22px;
-      transform: translateX(-50%);
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--silver);
-      letter-spacing: .35em;
-      text-transform: uppercase;
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
-      z-index: 3;
-    }
-    .scroll-cue::after {
-      content: '';
-      width: 1px; height: 36px;
-      background: linear-gradient(180deg, var(--red), transparent);
-      animation: cue 1.8s ease-in-out infinite;
-    }
-    @keyframes cue {
-      0%, 100% { transform: scaleY(.4); transform-origin: top; opacity: .4; }
-      50% { transform: scaleY(1); opacity: 1; }
     }
 
     /* ============================================================
@@ -1175,7 +1105,10 @@
       letter-spacing: 0;
       transform: skewX(-10deg);
       box-shadow: 0 0 0 1.5px var(--black), 0 0 8px var(--red-glow);
-      vertical-align: -3px;
+      /* Was -3px, which dropped the badge ~4px below the cap-height
+         center of "JDM HOTNESS" / "ALL RIGHTS RESERVED". +1px puts the
+         badge on the same horizontal centerline as the text. */
+      vertical-align: 1px;
       margin: 0 6px;
     }
     .footer .mark-sm span { transform: skewX(10deg); display: inline-block; }
@@ -1478,7 +1411,6 @@
          the top while the rule / subtitle / CTAs settle lower.
          (Desktop keeps the tighter 22px top margin.) */
       .hero-rule { margin-top: 60px; }
-      .kanji-rail { display: none; }
 
       /* Contact HUD ribbon: on phones the serving line runs long, so drop
          the trailing "& SURROUNDING" and leave just "COLORADO SPRINGS". */
@@ -1650,6 +1582,8 @@
        right) and overlaps the red divider at the top of #faq (the lower edge of
        #projects). Decorative only. */
     .faq { overflow: visible; padding-top: clamp(44px, 4.5vw, 60px); }
+    /* Slightly tighter gap below the FAQ list/foot line (was clamp(80px, 11vw, 160px)). */
+    .faq { padding-bottom: clamp(60px, 8.9vw, 128px); }
     .faq-az1 {
       position: absolute;
       top: 0;
@@ -1842,7 +1776,6 @@
       border: 2px solid rgba(236,236,234,.35);
     }
     .hud-ribbon b { font-weight: 400; }
-    .scroll-cue { font-family: var(--pixel); font-size: .5rem; letter-spacing: .2em; }
     .hero-cta-row .secondary { font-family: var(--pixel); font-size: .58rem; letter-spacing: .08em; }
     .spec-sheet::before, .about-cta::before, .form-wrap::before, .routes-card::before,
     .contact-featured::before {
@@ -2022,6 +1955,10 @@
     }
     .service:hover, .service:focus-within {
       transform: translate(-3px, -3px);
+      /* The earlier base .service:hover rule still set box-shadow 8px 8px 0 red
+         on the un-clipped card box; stacked with the notched drop-shadow it
+         made doubled, stair-stepped corners. Keep only the notched shadow. */
+      box-shadow: none;
       filter: drop-shadow(6px 6px 0 var(--red));
     }
     .service:hover::after { border-color: var(--red); }
@@ -2166,10 +2103,7 @@
     .ch-btn { border: 2px solid rgba(236,236,234,.3); clip-path: var(--notch); }
     .ch-text .label { font-family: var(--pixel); font-size: .5rem; letter-spacing: .08em; }
 
-    @media (max-width: 960px) {
-    }
     @media (max-width: 720px) {
-      .hero .scroll-cue { display: none; }
       .card .nameplate { font-size: .55rem; padding: 10px 12px 9px; }
       .spec-sheet, .about-cta { filter: drop-shadow(6px 6px 0 var(--red)); }
       .faq-item summary { padding: 16px 16px 16px 40px; }
@@ -2216,18 +2150,16 @@
       line-height: 1;
       text-shadow: none;
     }
-    /* Black outline + black hard shadow + red hard shadow behind it, adapted from
-       the weazycough.com hero title (#title-pixel-shadow). Sizes scale with the font. */
+    /* Black hard shadow + red hard shadow behind it (two clean layers, no outline).
+       Sizes scale with the font. */
     .hero-title .slant {
       --ht-px: max(2px, round(0.045em, 1px));   /* hard shadow step */
-      --ht-ol: max(1px, round(0.022em, 1px));   /* black outline thickness */
-      filter:
-        drop-shadow(var(--ht-ol) 0 0 #000) drop-shadow(calc(var(--ht-ol) * -1) 0 0 #000)
-        drop-shadow(0 var(--ht-ol) 0 #000) drop-shadow(0 calc(var(--ht-ol) * -1) 0 #000)
-        drop-shadow(var(--ht-px) var(--ht-px) 0 #000)
-        drop-shadow(var(--ht-px) var(--ht-px) 0 #000)
-        drop-shadow(var(--ht-px) var(--ht-px) 0 var(--red-deep))
-        drop-shadow(var(--ht-px) var(--ht-px) 0 var(--red-deep));
+      filter: none;
+      /* Two independent hard shadows drawn from the letters themselves:
+         black one step down-right, button red (#d20d24) two steps down-right. */
+      text-shadow:
+        var(--ht-px) var(--ht-px) 0 #000,
+        calc(var(--ht-px) * 2) calc(var(--ht-px) * 2) 0 var(--red);
     }
     .hero .hero-rule { margin-top: clamp(22px, 3.5vh, 36px); }
     @media (max-width: 720px) {
@@ -2360,6 +2292,151 @@
       background: rgba(210, 13, 36, .18);
     }
 
+
+    /* ---- v23: new square hero artwork (images/hero-bg.jpg), sunburst rays removed ----
+       Desktop: the square art is scaled to the full hero width (edge to edge, like the
+       old watermark) and the vertical overflow is cropped, biased upward so the whole red sun stays in frame below the nav. Shown at full strength (no screen-blend knock-back). */
+    .watermark-slot { opacity: 1; mix-blend-mode: normal; }
+    /* Legibility scrims: soft dark shading behind the lower-left copy and the
+       lower-right buttons, where the white car body sits behind the text. */
+    .watermark-slot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 34% 30% at 0% 100%, rgba(5,5,6,.88) 0%, rgba(5,5,6,.55) 45%, transparent 75%),
+        radial-gradient(ellipse 26% 24% at 100% 100%, rgba(5,5,6,.7) 0%, rgba(5,5,6,.35) 45%, transparent 75%),
+        linear-gradient(to top, rgba(5,5,6,.55) 0%, transparent 14%);
+    }
+    .watermark-slot img {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      top: 34%;
+      transform: translateY(-34%);
+      /* Soft fade at the bottom edge so the cropped road streaks don't end on a hard line. */
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 90%, transparent 100%);
+    }
+    /* Desktop (side-by-side lower row, >=961px): lift the lower-left copy into the
+       dark area left of the mountain / above the car's nose so it no longer sits on
+       the white front fender. The buttons on the right stay put. */
+    @media (min-width: 961px) {
+      .hero-copy {
+        transform: translateY(-19vh);
+      }
+    }
+    /* Phones / tablets (incl. the 901-960 band where the lower row stacks): keep the whole
+       illustration (full car, nose to tail) at full width, centered in the open band
+       between the title and the lower copy. */
+    /* Narrow desktops (961-1000px): the lifted lower-left copy still runs into the white
+       front wheel / bumper, so shade the left edge softly behind it. */
+    @media (min-width: 961px) and (max-width: 1000px) {
+      .watermark-slot::after {
+        background:
+          linear-gradient(to right, rgba(5,5,6,.9) 0%, rgba(5,5,6,.82) 20%, rgba(5,5,6,.45) 28%, transparent 36%),
+          radial-gradient(ellipse 26% 24% at 100% 100%, rgba(5,5,6,.7) 0%, rgba(5,5,6,.35) 45%, transparent 75%),
+          linear-gradient(to top, rgba(5,5,6,.55) 0%, transparent 14%);
+      }
+    }
+    /* Small landscape tablets / narrow windows (901-960px): the square art is as tall as
+       the screen is wide, so it fills the hero and the stacked lower copy crosses the car.
+       A soft bottom scrim keeps that copy and the buttons readable. */
+    @media (min-width: 901px) and (max-width: 960px) {
+      .watermark-slot::after {
+        background:
+          linear-gradient(to top, rgba(5,5,6,.94) 0%, rgba(5,5,6,.88) 30%, rgba(5,5,6,.55) 42%, transparent 56%);
+      }
+    }
+    @media (max-width: 960px) {
+      .watermark-slot img {
+        top: 47%;
+        transform: translateY(-50%);
+      }
+    }
+    /* ---- v24: desktop hero adjustments (owner feedback) ----
+       Artwork scaled down to min(70vw, 105vh) and centered horizontally, shifted down so the
+       top of the red sun sits below the JDM HOTNESS title (incl. its red shadow). The slot uses
+       mix-blend-mode: lighten so the artwork's near-black edges dissolve into the hero background
+       with no visible box seam. The lower row is lifted into the open dark band beside the sun:
+       the left description and the right buttons share one row with align-items: center, so they
+       sit on the same vertical band on opposite sides. Phones/tablets (<=960px) are unchanged. */
+    @media (min-width: 961px) {
+      .watermark-slot { mix-blend-mode: lighten; }
+      .watermark-slot img {
+        left: 50%;
+        width: min(70vw, 105vh);
+        top: max(min(11.2vw, 15vh), calc(12vw - 30vh + 230px));
+        transform: translateX(-50%);
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .watermark-slot::after { background: none; }
+      .hero-copy { transform: none; }
+      .hero-bottom {
+        position: absolute;
+        left: clamp(20px, 4vw, 56px);
+        right: clamp(20px, 4vw, 56px);
+        width: auto;
+        top: min(27vw, 37vh);
+        align-items: center;
+      }
+    }
+    /* Narrow desktops (961-1179px): shrink the art a bit more and anchor it toward the bottom
+       so the raised right-hand buttons clear the red sun. */
+    @media (min-width: 961px) and (max-width: 1179px) {
+      .watermark-slot img {
+        width: min(58vw, 84vh);
+        top: auto;
+        bottom: 0;
+        transform: translate(-50%, 6%);
+      }
+    }
+
+    /* ---- v26: hero services list + tighter mobile gap between title and red sun ----
+       Desktop (>=961px): the red "/" slashes are hidden and Repair / Maintenance / Parts Sourcing
+       stack one per line, each with a small red square bullet.
+       Phones / tablets (<=960px): the slashed "Repair / Maintenance / Parts Sourcing" line stays,
+       sized so it always fits on one line inside the copy column. */
+    @media (min-width: 961px) {
+      .hero-sub .hero-svcs { display: block; }
+      .hero-sub .hero-svcs .pipe { display: none; }
+      .hero-sub .hero-svcs .svc {
+        display: block;
+        position: relative;
+        padding-left: 1.05em;
+      }
+      .hero-sub .hero-svcs .svc::before {
+        content: '';
+        position: absolute;
+        left: .1em;
+        top: .56em;
+        width: 5px;
+        height: 5px;
+        background: var(--red);
+      }
+    }
+    @media (max-width: 960px) {
+      .hero-sub .hero-svcs {
+        display: inline-block;
+        white-space: nowrap;
+        /* copy column is min(100vw - 40px, 340px); the slashed line is ~24em wide */
+        font-size: min(.8rem, calc((100vw - 52px) / 24.4), .86rem);
+        letter-spacing: -.01em;
+      }
+    }
+    /* Phones only (<=720px): lift the artwork 32px so the red sun sits closer under
+       JDM HOTNESS. The art has ~18% empty black above the sun, so a modest, even gap remains.
+       Tablets (721-960px) and desktops keep their previous artwork position. */
+    @media (max-width: 720px) {
+      .watermark-slot img {
+        top: calc(47% - 32px);
+      }
+    }
   </style>
 
   <!-- ===== JSON-LD STRUCTURED DATA (Google, Bing + AI answer engines) ===== -->
@@ -2959,44 +3036,12 @@
 
   <!-- ================= HERO ================= -->
   <header class="hero" id="top">
-    <!-- Sunburst -->
-    <div class="sunburst-wrap" aria-hidden="true">
-    <svg class="sunburst" viewBox="-100 -100 200 200" aria-hidden="true">
-      <g fill="#d20d24">
-        <!-- 16 rays radiating -->
-        <g>
-          <polygon points="0,0 -3,-100 3,-100" />
-          <polygon points="0,0 -3,-100 3,-100" transform="rotate(22.5)"/>
-          <polygon points="0,0 -3,-100 3,-100" transform="rotate(45)"/>
-          <polygon points="0,0 -3,-100 3,-100" transform="rotate(67.5)"/>
-          <polygon points="0,0 -3,-100 3,-100" transform="rotate(90)"/>
-          <polygon points="0,0 -3,-100 3,-100" transform="rotate(112.5)"/>
-          <polygon points="0,0 -3,-100 3,-100" transform="rotate(135)"/>
-          <polygon points="0,0 -3,-100 3,-100" transform="rotate(157.5)"/>
-          <polygon points="0,0 -3,-100 3,-100" transform="rotate(180)"/>
-          <polygon points="0,0 -3,-100 3,-100" transform="rotate(202.5)"/>
-          <polygon points="0,0 -3,-100 3,-100" transform="rotate(225)"/>
-          <polygon points="0,0 -3,-100 3,-100" transform="rotate(247.5)"/>
-          <polygon points="0,0 -3,-100 3,-100" transform="rotate(270)"/>
-          <polygon points="0,0 -3,-100 3,-100" transform="rotate(292.5)"/>
-          <polygon points="0,0 -3,-100 3,-100" transform="rotate(315)"/>
-          <polygon points="0,0 -3,-100 3,-100" transform="rotate(337.5)"/>
-        </g>
-      </g>
-    </svg>
-    </div>
-
     <!-- Horizon road -->
     <div class="horizon" aria-hidden="true"></div>
 
-    <!-- Vertical kanji rail -->
-    <div class="kanji-rail" aria-hidden="true">
-      <span>峠 ・ 走り屋 ・ 改造 ・ ドリフト ・ 国産車</span>
-    </div>
-
-    <!-- Watermark slot (user will swap in image) -->
+    <!-- Hero background artwork: white R32 / red sun / Fuji illustration -->
     <div class="watermark-slot" id="watermark">
-      <img src="images/herowatermark.jpg" alt="" width="1400" height="1120" decoding="async">
+      <img src="images/hero-bg.jpg" alt="" width="740" height="740" decoding="async">
     </div>
 
     <div class="container hero-content">
@@ -3016,7 +3061,7 @@
 
           <p class="hero-sub reveal d2">
             <strong>Japanese Domestic Market vehicle specialist</strong><br>
-            Repair&nbsp;<span class="pipe">/</span> Maintenance&nbsp;<span class="pipe">/</span> Parts&nbsp;Sourcing
+            <span class="hero-svcs"><span class="svc">Repair</span><span class="pipe">/</span><span class="svc">Maintenance</span><span class="pipe">/</span><span class="svc">Parts&nbsp;Sourcing</span></span>
           </p>
         </div>
 
@@ -3029,7 +3074,6 @@
       </div>
     </div>
 
-    <div class="scroll-cue" aria-hidden="true">SCROLL</div>
   </header>
   <!-- ================= ABOUT ================= -->
   <section class="about" id="about">
@@ -3131,7 +3175,7 @@
             <img src="images/r32pose.jpg" alt="Nissan Skyline R32 posed for a photo"
                  width="1440" height="960" loading="lazy" decoding="async">
             <span class="slot" aria-hidden="true">01</span>
-            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">R32 SKYLINE</span><span class="np-ja">R32</span></span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">R32 SKYLINE</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: Nissan Skyline R32 posed for a photo"></button>
           </div>
@@ -3142,7 +3186,7 @@
             <img src="images/mr2.jpg" alt="Toyota MR2"
                  width="1400" height="1050" loading="lazy" decoding="async">
             <span class="slot" aria-hidden="true">02</span>
-            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">TOYOTA MR2</span><span class="np-ja">MR2</span></span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">TOYOTA MR2</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: Toyota MR2"></button>
           </div>
@@ -3164,7 +3208,7 @@
             <img src="images/evo3.jpg" alt="Mitsubishi Lancer Evolution III"
                  width="1400" height="1117" loading="lazy" decoding="async">
             <span class="slot" aria-hidden="true">04</span>
-            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">EVO III</span><span class="np-ja">EVO</span></span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">EVO III</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: Mitsubishi Lancer Evolution III"></button>
           </div>
@@ -3172,12 +3216,12 @@
 
         <article class="card reveal d3">
           <div class="frame">
-            <img src="images/r32rb.jpg" alt="RB engine bay of a Nissan Skyline R32"
+            <img src="images/r32rb.jpg" alt="RB engine build"
                  width="1400" height="933" loading="lazy" decoding="async">
             <span class="slot" aria-hidden="true">05</span>
-            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">R32 RB ENGINE BAY</span><span class="np-ja">RB</span></span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">RB ENGINE BUILD</span></span>
             <button type="button" class="card-open"
-                    aria-label="View larger: RB engine bay of a Nissan Skyline R32"></button>
+                    aria-label="View larger: RB engine build"></button>
           </div>
         </article>
 
@@ -3186,7 +3230,7 @@
             <img src="images/v8tinker.jpg" alt="V8 engine being worked on in the shop"
                  width="1120" height="1400" loading="lazy" decoding="async">
             <span class="slot" aria-hidden="true">06</span>
-            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">V8 ENGINE BUILD</span><span class="np-ja">V8</span></span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">V8 ENGINE BUILD</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: V8 engine being worked on in the shop"></button>
           </div>
@@ -3194,23 +3238,23 @@
 
         <article class="card feature reveal d1">
           <div class="frame">
-            <img src="images/az1overlook.jpg" alt="Mazda AZ-1 parked at a mountain overlook"
+            <img src="images/az1overlook.jpg" alt="Autozam AZ-1 parked at a mountain overlook"
                  width="1400" height="1015" loading="lazy" decoding="async">
             <span class="slot" aria-hidden="true">07</span>
-            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">MAZDA AZ-1</span><span class="np-ja">AZ-1</span></span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">AUTOZAM AZ-1</span></span>
             <button type="button" class="card-open"
-                    aria-label="View larger: Mazda AZ-1 parked at a mountain overlook"></button>
+                    aria-label="View larger: Autozam AZ-1 parked at a mountain overlook"></button>
           </div>
         </article>
 
         <article class="card reveal d2">
           <div class="frame">
-            <img src="images/ontop.jpg" alt="JDM import parked on high ground"
+            <img src="images/ontop.jpg" alt="Subaru Brat"
                  width="1400" height="1379" loading="lazy" decoding="async">
             <span class="slot" aria-hidden="true">08</span>
-            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">JDM IMPORT ON HIGH GROUND</span></span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">SUBARU BRAT</span></span>
             <button type="button" class="card-open"
-                    aria-label="View larger: JDM import parked on high ground"></button>
+                    aria-label="View larger: Subaru Brat"></button>
           </div>
         </article>
 
@@ -3227,12 +3271,12 @@
 
         <article class="card reveal d2">
           <div class="frame">
-            <img src="images/mitsu.jpg" alt="Mitsubishi JDM import"
+            <img src="images/mitsu.jpg" alt="Mitsubishi Pajero"
                  width="1397" height="1400" loading="lazy" decoding="async">
             <span class="slot" aria-hidden="true">10</span>
-            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">MITSUBISHI IMPORT</span></span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">MITSUBISHI PAJERO</span></span>
             <button type="button" class="card-open"
-                    aria-label="View larger: Mitsubishi JDM import"></button>
+                    aria-label="View larger: Mitsubishi Pajero"></button>
           </div>
         </article>
 
@@ -3241,7 +3285,7 @@
             <img src="images/beat.jpg" alt="Honda Beat kei roadster"
                  width="1050" height="1400" loading="lazy" decoding="async">
             <span class="slot" aria-hidden="true">11</span>
-            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">HONDA BEAT</span><span class="np-ja">BEAT</span></span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">HONDA BEAT</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: Honda Beat kei roadster"></button>
           </div>
@@ -3249,12 +3293,12 @@
 
         <article class="card reveal d1">
           <div class="frame">
-            <img src="images/zuki.jpg" alt="Suzuki JDM import"
+            <img src="images/zuki.jpg" alt="Suzuki Jimny"
                  width="1358" height="1400" loading="lazy" decoding="async">
             <span class="slot" aria-hidden="true">12</span>
-            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">SUZUKI IMPORT</span></span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">SUZUKI JIMNY</span></span>
             <button type="button" class="card-open"
-                    aria-label="View larger: Suzuki JDM import"></button>
+                    aria-label="View larger: Suzuki Jimny"></button>
           </div>
         </article>
       </div>
@@ -3272,7 +3316,7 @@
 
       <h2 class="reveal d1"><span class="slant">COMMON<br><em>QUESTIONS</em></span></h2>
       <p class="lede reveal d2">
-        The things people ask before they bring an import in. If yours isn't here, call the shop or send an estimate request.
+        The things people ask before they bring an import in. If your question isn't here, call the shop or send an estimate request.
       </p>
       </div>
 
