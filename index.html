@@ -2080,9 +2080,11 @@
       transition: border-color .2s ease;
       pointer-events: none;
     }
+    .faq-item::before { display: none; }
     .faq-item[open]::after { border-color: var(--red); }
     .faq-item:hover { filter: drop-shadow(5px 5px 0 var(--ink)); }
-    .faq-item[open] { box-shadow: none; filter: drop-shadow(5px 5px 0 var(--red)); }
+    .faq-item[open],
+    .faq-item[open]:hover { background: transparent; box-shadow: none; filter: none; }
     .faq-item summary {
       padding: 18px 22px 18px 46px;
       font-family: var(--body);
@@ -2989,10 +2991,10 @@
         },
         {
           "@type": "Question",
-          "name": "Are prices listed on the site?",
+          "name": "Do you service regular, non-JDM vehicles?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Every job is quoted individually after an estimate request, because the parts situation on an import varies enormously from car to car. There is no online booking, checkout or payment on this site. Quoting happens by phone, email or the estimate form."
+            "text": "Yes. While JDM and right-hand-drive imports are the specialty, the shop also services everyday domestic and US-market vehicles for maintenance, diagnostics and repair."
           }
         },
         {
@@ -3175,7 +3177,7 @@
           <article class="service reveal d1" data-num="04">
             <span class="ja">ディーゼル</span>
             <h4>DIESEL SERVICE</h4>
-            <p>Diesel engine maintenance, repair and tuning. A standing service at the shop, kept separate from the JDM and RHD import work.</p>
+            <p>Diesel engine maintenance, repair and tuning. A standing service at the shop, alongside the JDM and RHD import work.</p>
           </article>
           <article class="service reveal d2" data-num="05">
             <span class="ja">点検</span>
@@ -3418,8 +3420,8 @@
           </details>
 
           <details class="faq-item">
-            <summary>Are prices listed on the site?</summary>
-            <p class="faq-answer">No. Every job is quoted individually after an estimate request, because the parts situation on an import varies enormously from car to car. There is no online booking, checkout or payment on this site. Quoting happens by phone, email or the estimate form.</p>
+            <summary>Do you service regular, non-JDM vehicles?</summary>
+            <p class="faq-answer">Yes. While JDM and right-hand-drive imports are the specialty, the shop also services everyday domestic and US-market vehicles for maintenance, diagnostics and repair.</p>
           </details>
 
           <details class="faq-item">
