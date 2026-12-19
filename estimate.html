@@ -449,7 +449,7 @@
       position: absolute;
       left: 0; right: 0; bottom: -4px;
       height: 4px;
-      background: var(--red);
+      background: var(--bone);
       transform: skewX(-14deg);
     }
     .page-head .lede {
@@ -489,8 +489,8 @@
       width: 100%;
       aspect-ratio: 1 / 1;
       pointer-events: none;
-      opacity: .7;
-      mix-blend-mode: screen;
+      opacity: 1;
+      mix-blend-mode: normal;
       z-index: 1;
     }
     .watermark-slot img {
@@ -517,7 +517,7 @@
         column-gap: 14px;
       }
       .page-head h1 { font-size: clamp(2.6rem, 10vw, 4.8rem); }
-      .watermark-slot { align-self: center; opacity: .8; }
+      .watermark-slot { align-self: center; opacity: 1; }
     }
     /* Narrowest phones: ease the title down so "AN ESTIMATE" still clears
        the mark on one line. */
@@ -626,13 +626,13 @@
     .form-wrap::before {
       content: 'WORK ORDER / 作業依頼';
       position: absolute;
-      top: -12px; left: 18px;
+      top: -14px; left: 18px;
       background: var(--black);
       color: var(--red);
-      padding: 3px 12px;
+      padding: 4px 14px;
       font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: .25em;
+      font-size: 13px;
+      letter-spacing: .22em;
       border: 1px solid var(--red);
     }
 
@@ -1262,14 +1262,14 @@
     .process-step .step-label { font-size: .56rem; }
     .form-section-head .num, .video-section-head .num { font-size: .95rem; }
     .form-section-head .ja, .video-section-head .ja, .form-label .ja { font-family: var(--pixel-jp); font-weight: 400; }
-    .form-label { font-family: var(--pixel); font-size: .58rem; letter-spacing: .04em; line-height: 1.7; }
+    .form-label { font-family: var(--pixel); font-size: .76rem; letter-spacing: .04em; line-height: 1.65; }
     .form-label .opt, .form-label .req { font-family: var(--mono); }
     .form-wrap { border: 2px dashed var(--red); }
     .video-card { border-width: 2px; }
     .routes-card { border: 2px solid rgba(236,236,234,.28); box-shadow: none; filter: drop-shadow(8px 8px 0 var(--red)); }
 
     @media (max-width: 720px) {
-      .form-label { font-size: .54rem; }
+      .form-label { font-size: .68rem; }
     }
 
     .nav-cta { white-space: nowrap; }
@@ -1800,8 +1800,8 @@
         </p>
 
         <!-- Watermark slot -->
-        <div class="watermark-slot" id="watermark" aria-hidden="true">
-          <img src="images/specwatermark.jpg" alt="" width="1400" height="1120" decoding="async">
+        <div class="watermark-slot" id="watermark">
+          <img src="images/pajero-evo-cutout.png" alt="Illustration of a red Mitsubishi Pajero Evolution" width="672" height="432" decoding="async">
         </div>
       </div>
 
@@ -1859,7 +1859,6 @@
           <!-- ================= SECTION 01: CONTACT ================= -->
           <div class="form-section">
             <div class="form-section-head">
-              <span class="num">01</span>
               <span class="ja">連絡先</span>
               <h2>YOUR INFO</h2>
             </div>
@@ -1934,7 +1933,6 @@
           <!-- ================= SECTION 02: VEHICLE ================= -->
           <div class="form-section">
             <div class="form-section-head">
-              <span class="num">02</span>
               <span class="ja">車両</span>
               <h2>THE CAR</h2>
             </div>
@@ -2036,7 +2034,6 @@
           <!-- ================= SECTION 03: WORK ================= -->
           <div class="form-section">
             <div class="form-section-head">
-              <span class="num">03</span>
               <span class="ja">作業</span>
               <h2>THE WORK</h2>
             </div>
