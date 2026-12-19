@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JDM Hotness — Work Order &amp; Service Authorization</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#d20d24; --red-deep:#8a0a17; --black:#0a0a0b; --ink:#131316; --steel:#2a2a30;
+    --asphalt:#3a3a42; --grey:#6b6b73; --silver:#b6b6bd; --bone:#ececea; --line:#c9c9cf;
+    --display:'Archivo Black', Impact, sans-serif;
+    --mono:'IBM Plex Mono','Courier New', monospace;
+    --body:'IBM Plex Sans', system-ui, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#2a2a30;font-family:var(--body);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  /* ---------- toolbar (screen only) ---------- */
+  .toolbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px 20px;background:#0a0a0b;color:#ececea;border-bottom:3px solid var(--red);font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+  .toolbar .tb-brand{font-family:var(--display);font-size:16px;letter-spacing:.08em;transform:skewX(-10deg);display:inline-block;margin-right:6px}
+  .toolbar .tb-brand span{color:var(--red)}
+  .toolbar .tb-note{color:#b6b6bd;margin-left:auto}
+  .toolbar button{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:1px solid #b6b6bd;background:transparent;color:#ececea;padding:7px 14px}
+  .toolbar button.primary{background:var(--red);border-color:var(--red);color:#fff}
+  .toolbar button:hover{filter:brightness(1.15)}
+
+  .sheet-wrap{display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 12px 48px}
+
+  /* ---------- page ---------- */
+  .page{position:relative;width:8.5in;height:11in;background:#fff;padding:.42in .5in .58in;box-shadow:0 10px 30px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column}
+  .page-body{flex:1 1 auto}
+  .footer{position:absolute;left:.5in;right:.5in;bottom:.22in;white-space:nowrap;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:5px;font-family:var(--mono);font-size:6.5pt;color:var(--grey);letter-spacing:.02em}
+  .footer .pg{color:var(--ink)}
+  .footer span{white-space:nowrap}
+
+  /* ---------- masthead ---------- */
+  .mast{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+  .mast>div:first-child{flex:none}
+  .mast .contact{flex:none}
+  .mast .brand{font-family:var(--display);font-size:30pt;line-height:.95;letter-spacing:.06em;color:var(--black);transform:skewX(-10deg);transform-origin:left bottom;display:inline-block;padding-right:.12em}
+  .mast .brand .h{color:var(--red)}
+  .tag{font-family:var(--mono);font-size:7.4pt;letter-spacing:.12em;white-space:nowrap;color:var(--steel);margin-top:9px;text-transform:uppercase}
+  .mast .contact{text-align:right;font-family:var(--mono);font-size:8pt;color:var(--steel);line-height:1.5;white-space:nowrap}
+  .mast .contact .ph{color:var(--ink);font-weight:600}
+  .rule{height:0;border-top:3px solid var(--black);border-bottom:1px solid var(--red);padding-bottom:2px;margin:8px 0 9px}
+  .rule.thin{border-top:1.5px solid var(--black);padding-bottom:1.5px}
+
+  .doc-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .doc-title h1{font-family:var(--display);font-size:14pt;white-space:nowrap;letter-spacing:.04em;margin:0;color:var(--black);font-weight:400}
+  .doc-title .sub{font-family:var(--mono);font-size:7.4pt;letter-spacing:.08em;color:var(--grey);text-transform:uppercase}
+
+  /* running header for pages 2+ */
+  .runhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:2px solid var(--black);padding-bottom:5px;margin-bottom:10px}
+  .runhead .brand{font-family:var(--display);font-size:15pt;letter-spacing:.06em;transform:skewX(-10deg);display:inline-block;color:var(--black);white-space:nowrap;flex:none}
+  .runhead .brand .h{color:var(--red)}
+  .runhead .rt{font-family:var(--mono);font-size:7.6pt;letter-spacing:.08em;color:var(--steel);text-transform:uppercase}
+
+  /* ---------- section headers ---------- */
+  .sec{display:flex;align-items:center;gap:8px;margin:9px 0 4px}
+  .sec .n{font-family:var(--mono);font-weight:600;font-size:7.4pt;color:#fff;background:var(--red);padding:1.5px 4px 1px;letter-spacing:.05em}
+  .sec h2{font-family:var(--display);font-weight:400;font-size:9.2pt;letter-spacing:.06em;margin:0;color:var(--black);text-transform:uppercase;white-space:nowrap}
+  .sec .ln{flex:1;height:1px;background:var(--line)}
+  .sec .hint{font-family:var(--mono);font-size:6.8pt;color:var(--grey);letter-spacing:.04em;white-space:nowrap}
+
+  /* ---------- field grids ---------- */
+  .grid{display:grid;border-top:1px solid var(--steel);border-left:1px solid var(--steel)}
+  .f{border-right:1px solid var(--steel);border-bottom:1px solid var(--steel);padding:3px 6px 2px;min-height:31px;display:flex;flex-direction:column;justify-content:flex-start}
+  .f label,.lbl{font-family:var(--mono);font-size:6.4pt;letter-spacing:.09em;color:var(--grey);text-transform:uppercase;line-height:1.3}
+  .f input[type=text],.f input[type=date]{border:0;outline:0;background:transparent;font-family:var(--body);font-size:9.5pt;color:var(--ink);padding:1px 0 0;width:100%;min-width:0}
+  .meta{display:grid;grid-template-columns:1fr 1fr 1.35fr;border-top:1.5px solid var(--black);border-left:1.5px solid var(--black);margin-bottom:2px}
+  .meta .f{border-right:1.5px solid var(--black);border-bottom:1.5px solid var(--black);min-height:33px}
+  .meta .f label{color:var(--steel);font-weight:600}
+  .meta-note{font-size:7pt;color:var(--asphalt);margin:2px 0 0;line-height:1.35}
+  .checks{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:var(--body);font-size:8.4pt;padding-top:2px}
+  .ck{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .ck input{appearance:none;-webkit-appearance:none;width:10px;height:10px;border:1.2px solid var(--ink);margin:0;background:#fff;display:inline-block;position:relative;cursor:pointer;flex:none}
+  .ck input:checked::after{content:"";position:absolute;left:2px;top:-1px;width:3.5px;height:7px;border:solid var(--red);border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+  .box{border:1px solid var(--steel)}
+  .box .bh{padding:3px 6px 0}
+  textarea{display:block;width:100%;border:0;outline:0;resize:none;background:transparent;font-family:var(--body);font-size:9pt;line-height:17px;color:var(--ink);padding:1px 6px 2px;
+    background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 16px, #d9d9de 16px, #d9d9de 17px);background-position:0 1px}
+  .scope textarea{height:68px}
+  .csp{border-top:1px dashed var(--silver)}
+  .csp textarea{height:30px}
+
+  .disc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .disc .d{border:1px solid var(--steel);padding:4px 7px 5px}
+  .disc .d .t{font-family:var(--mono);font-weight:600;font-size:6.8pt;letter-spacing:.09em;color:var(--black);text-transform:uppercase}
+  .disc .d .t .ref{color:var(--grey);font-weight:400;letter-spacing:.03em}
+  .disc .d p{margin:2px 0 3px;font-size:7.3pt;line-height:1.35;color:var(--asphalt)}
+  .disc .checks{font-size:8pt;gap:12px}
+
+  /* ---------- estimate ---------- */
+  .two{display:grid;grid-template-columns:1.02fr 1fr;gap:12px;align-items:start}
+  table.est{width:100%;border-collapse:collapse;border:1.5px solid var(--black)}
+  table.est th{font-family:var(--mono);font-size:6.6pt;letter-spacing:.1em;text-align:left;background:var(--bone);border-bottom:1px solid var(--black);padding:3px 7px;color:var(--steel)}
+  table.est th.amt{text-align:right;width:34%}
+  table.est td{border-bottom:1px solid var(--line);padding:2px 7px;font-size:8.6pt;height:20px}
+  table.est td.amt{border-left:1px solid var(--line);text-align:right}
+  table.est td.amt .money{display:flex;align-items:center;justify-content:flex-end;gap:3px;font-family:var(--mono);font-size:8.6pt}
+  table.est td.amt input{border:0;outline:0;background:transparent;text-align:right;width:100%;font-family:var(--mono);font-size:8.8pt;color:var(--ink);padding:0}
+  table.est tr.total td{border-top:1.5px solid var(--black);border-bottom:0;font-family:var(--display);font-size:8.6pt;letter-spacing:.05em;background:#fff;height:24px}
+  table.est tr.total td.amt{border-left:1px solid var(--black)}
+  table.est tr.total .money{font-weight:600;color:var(--red-deep);font-size:9.5pt}
+  table.est tr.total input{font-weight:600;color:var(--red-deep);font-size:9.5pt}
+  .est-note{font-size:6.9pt;color:var(--asphalt);margin:3px 0 0;line-height:1.35}
+
+  .panel{border:1px solid var(--steel);padding:5px 8px 6px;margin-bottom:6px}
+  .panel .t{font-family:var(--mono);font-weight:600;font-size:6.8pt;letter-spacing:.09em;text-transform:uppercase;color:var(--black)}
+  .panel .t .ref{color:var(--grey);font-weight:400;letter-spacing:.03em}
+  .panel p{margin:2px 0 0;font-size:7.5pt;line-height:1.38;color:var(--ink)}
+  .panel.pay .methods{font-family:var(--mono);font-weight:600;font-size:8.6pt;letter-spacing:.06em;margin-top:3px;color:var(--black)}
+  .panel.pay .methods i{color:var(--red);font-style:normal;padding:0 5px}
+
+  /* ---------- page 2: terms ---------- */
+  .terms{column-count:2;column-gap:20px;column-rule:1px solid var(--bone)}
+  .cl{break-inside:avoid;margin:0 0 6px}
+  .cl h3{font-family:var(--mono);font-weight:600;font-size:7.4pt;letter-spacing:.07em;margin:0 0 1px;color:var(--black);text-transform:uppercase}
+  .cl h3 .num{color:var(--red);margin-right:4px}
+  .cl p{margin:0;font-size:7.6pt;line-height:1.36;text-align:justify;hyphens:auto}
+
+  table.log{width:100%;border-collapse:collapse;border:1.5px solid var(--black);table-layout:fixed}
+  table.log th{font-family:var(--mono);font-weight:600;font-size:6.2pt;letter-spacing:.06em;text-transform:uppercase;background:var(--bone);border:1px solid var(--steel);padding:3px 4px;text-align:left;color:var(--steel);line-height:1.25}
+  table.log td{border:1px solid var(--silver);height:22px;padding:0 3px}
+  table.log td input{border:0;outline:0;background:transparent;width:100%;font-family:var(--body);font-size:8pt;color:var(--ink)}
+  .log-note{font-size:6.9pt;color:var(--asphalt);margin:3px 0 0;line-height:1.35}
+
+  /* ---------- signatures ---------- */
+  .sig{border:1.5px solid var(--black);padding:6px 9px 8px;margin-top:4px}
+  .sig .t{font-family:var(--display);font-weight:400;font-size:8.8pt;letter-spacing:.06em;color:var(--black);text-transform:uppercase}
+  .sig p{margin:3px 0 6px;font-size:7.5pt;line-height:1.38}
+  .siggrid{display:grid;grid-template-columns:1.5fr 1.1fr .8fr;gap:6px 16px}
+  .sigline{border-bottom:1px solid var(--ink);height:24px;display:flex;align-items:flex-end}
+  .sigline input{border:0;outline:0;background:transparent;width:100%;font-family:var(--body);font-size:9pt;padding:0 2px 1px}
+  .sigcap{font-family:var(--mono);font-size:6.3pt;letter-spacing:.08em;color:var(--grey);text-transform:uppercase;margin-top:2px}
+  .sig .copy{font-size:7pt;color:var(--asphalt);margin:6px 0 0;font-style:italic}
+  .sig.optional{border:1px solid var(--steel);border-style:dashed}
+  .sig.optional .siggrid{grid-template-columns:1.5fr 1.1fr .8fr}
+
+  /* ---------- page 3 storage ---------- */
+  .sep-banner{display:flex;justify-content:space-between;align-items:center;background:var(--black);color:#fff;padding:4px 9px;font-family:var(--mono);font-size:7.2pt;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+  .sep-banner .r{color:#fff;opacity:.85;letter-spacing:.05em}
+  .st-title{text-align:center;margin:2px 0 10px}
+  .st-title h1{font-family:var(--display);font-weight:400;font-size:19pt;letter-spacing:.05em;margin:0;color:var(--black)}
+  .st-title .sub{font-family:var(--mono);font-size:7.6pt;letter-spacing:.1em;color:var(--red-deep);text-transform:uppercase;margin-top:4px}
+  .stat-eyebrow{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-weight:600;font-size:7.2pt;letter-spacing:.1em;text-transform:uppercase;color:var(--red-deep);margin:7px 0 2px}
+  .statutory{border:2.5px solid var(--black);padding:8px 14px 8px;margin:0 0 8px}
+  .statutory h2{font-family:var(--body);font-weight:700;font-size:12pt;margin:0 0 5px;text-align:center;color:#000}
+  .statutory p{font-family:var(--body);font-weight:700;font-size:10.5pt;line-height:1.45;margin:0;color:#000}
+  .statutory .cite{font-weight:400;font-family:var(--mono);font-size:7pt;text-align:right;color:var(--grey);margin-top:5px;letter-spacing:.04em}
+  .rate{display:flex;align-items:center;gap:14px;border:1.5px solid var(--red);padding:7px 14px;margin:8px 0}
+  .rate .rl{font-family:var(--display);font-weight:400;font-size:10pt;letter-spacing:.05em;color:var(--black);text-transform:uppercase;white-space:nowrap}
+  .rate .rv{font-family:var(--mono);font-weight:600;font-size:15pt;display:flex;align-items:flex-end;gap:4px;white-space:nowrap;flex:none}
+  .rate .rv input{border:0;border-bottom:1.5px solid var(--ink);outline:0;background:transparent;width:1.5in;font-family:var(--mono);font-weight:600;font-size:15pt;text-align:center;padding:0}
+  .rate .rn{margin-left:auto;font-size:7.4pt;color:var(--asphalt);max-width:2.6in;line-height:1.35;text-align:right}
+  .st-terms{margin:6px 0 0}
+  .st-terms .cl p{font-size:8.3pt;line-height:1.42;text-align:left}
+  .st-terms .cl h3{font-size:7.8pt}
+  .st-terms .cl{margin-bottom:5px}
+  .ack{border-left:3px solid var(--red);background:#fafafa;padding:5px 10px;font-size:8.1pt;line-height:1.38;margin:6px 0 4px}
+
+  /* ---------- print ---------- */
+  @page{size:Letter;margin:0}
+  @media print{
+    body{background:#fff}
+    .toolbar{display:none!important}
+    .sheet-wrap{padding:0;gap:0;display:block}
+    .page{box-shadow:none;margin:0;break-after:page;page-break-after:always}
+    .page:last-child{break-after:auto;page-break-after:auto}
+    input,textarea{background:transparent!important}
+  }
+  @media screen and (max-width:860px){
+    .sheet-wrap{align-items:flex-start;overflow-x:auto}
+  }
+
+  /* page 2 compact */
+  #p2 .sec{margin:6px 0 3px}
+  #p2 .terms{column-gap:18px}
+  #p2 .cl{margin:0 0 4.5px}
+  #p2 .cl p{font-size:7.25pt;line-height:1.3}
+  #p2 .cl h3{font-size:7.1pt}
+  #p2 table.log td{height:19px}
+  #p2 .sig{padding:5px 9px 6px}
+  #p2 .sig p{margin:2px 0 4px;font-size:7.2pt;line-height:1.32}
+  #p2 .sigline{height:19px}
+  #p2 .siggrid{gap:3px 16px}
+  #p2 .sig .copy{margin-top:4px;font-size:6.7pt}
+  #p2 .sig.optional{margin-top:7px!important}
+  #p2 .runhead{margin-bottom:7px}
+  #p2 .sec{margin:5px 0 3px}
+  #p2 .cl{margin:0 0 3.5px}
+  #p2 .sig p{margin:2px 0 3px}
+  #p2 .grid .f{min-height:25px!important}
+  #p3 .st-terms .cl{margin-bottom:5px}
+  #p3 .statutory{margin:8px 0}
+  #p3 .sigline{height:21px}
+  .runhead .rh-fields{display:flex;gap:14px;align-items:flex-end}
+  .runhead .rh-fields input{border:0;border-bottom:1px solid var(--steel);outline:0;background:transparent;width:1in;font-family:var(--body);font-size:8.5pt;color:var(--ink);letter-spacing:0;padding:0 2px}
+  #p2 .sig.optional{margin-top:3px!important}
+  #p2 .sig.optional p{margin-bottom:2px}
+  #p3 .ack{margin:6px 0 3px;padding:5px 10px}
+  #p3 .sig{padding:5px 9px 6px}
+  #p3 .sigline{height:19px}
+  #p3 .sep-banner{margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span class="tb-brand">JDM <span>HOTNESS</span></span>
+  <span>WORK ORDER &amp; SERVICE AUTHORIZATION</span>
+  <span class="tb-note">Fill on screen, then print or save as PDF · Letter · 3 pages</span>
+  <button type="button" class="primary" onclick="window.print()">Print / Save PDF</button>
+  <button type="button" id="clearBtn">Clear Form</button>
+</div>
+
+<div class="sheet-wrap">
+
+<!-- ======================= PAGE 1 ======================= -->
+<section class="page" id="p1">
+  <div class="page-body">
+    <header class="mast">
+      <div>
+        <div class="brand">JDM <span class="h">HOTNESS</span></div>
+      </div>
+      <div class="contact">
+        2411 Sinton Rd, Colorado Springs, CO 80907<br>
+        <span class="ph">(785) 640-0687</span>
+      </div>
+    </header>
+    <div class="tag">JDM Vehicle Specialist &nbsp;·&nbsp; Repair &nbsp;·&nbsp; Maintenance &nbsp;·&nbsp; Diesel &nbsp;·&nbsp; Inspection &nbsp;·&nbsp; Parts Sourcing</div>
+    <div class="rule"></div>
+    <div class="doc-title">
+      <h1>WORK ORDER &amp; SERVICE AUTHORIZATION</h1>
+          </div>
+
+    <div class="meta">
+      <div class="f"><label for="wo">Work Order #</label><input type="text" id="wo" name="wo"></div>
+      <div class="f"><label for="wodate">Date</label><input type="text" id="wodate" name="wodate"></div>
+      <div class="f"><label for="expdate">Expected Completion Date</label><input type="text" id="expdate" name="expdate"></div>
+    </div>
+    <p class="meta-note">If the Expected Completion Date changes, JDM Hotness will notify the Customer of the new date no later than 24 hours after the original completion date (excluding Saturdays, Sundays, and legal holidays), and will record that notice on this work order. (C.R.S. § 42-9-105(2))</p>
+
+    <div class="sec"><span class="n">01</span><h2>Customer Information</h2><span class="ln"></span></div>
+    <div class="grid" style="grid-template-columns:1.4fr 1fr 1.4fr 1fr">
+      <div class="f"><label>Full Name</label><input type="text" name="cust_name"></div>
+      <div class="f"><label>Phone</label><input type="text" name="cust_phone"></div>
+      <div class="f"><label>Email</label><input type="text" name="cust_email"></div>
+      <div class="f"><label>Preferred Contact</label><input type="text" name="cust_pref"></div>
+    </div>
+    <div class="grid" style="grid-template-columns:1.6fr 1fr;border-top:0">
+      <div class="f"><label>Street Address</label><input type="text" name="cust_street"></div>
+      <div class="f"><label>City, State, ZIP</label><input type="text" name="cust_city"></div>
+    </div>
+
+    <div class="sec"><span class="n">02</span><h2>Vehicle Information</h2><span class="ln"></span></div>
+    <div class="grid" style="grid-template-columns:.6fr 1fr 1.2fr 1.2fr">
+      <div class="f"><label>Year</label><input type="text" name="v_year"></div>
+      <div class="f"><label>Make</label><input type="text" name="v_make"></div>
+      <div class="f"><label>Model</label><input type="text" name="v_model"></div>
+      <div class="f"><label>Trim / Engine</label><input type="text" name="v_trim"></div>
+    </div>
+    <div class="grid" style="grid-template-columns:1.5fr 1.25fr 1.25fr 1fr .8fr;border-top:0">
+      <div class="f"><label>VIN / Chassis #</label><input type="text" name="v_vin"></div>
+      <div class="f"><label>Odometer In</label><div class="checks"><input type="text" name="odo_in" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:9.5pt var(--body);padding:1px 0 0"><span class="ck"><input type="checkbox" name="odo_in_mi">MI</span><span class="ck"><input type="checkbox" name="odo_in_km">KM</span></div></div>
+      <div class="f"><label>Odometer Out</label><div class="checks"><input type="text" name="odo_out" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:9.5pt var(--body);padding:1px 0 0"><span class="ck"><input type="checkbox" name="odo_out_mi">MI</span><span class="ck"><input type="checkbox" name="odo_out_km">KM</span></div></div>
+      <div class="f"><label>License Plate / State</label><input type="text" name="v_plate"></div>
+      <div class="f"><label>Color</label><input type="text" name="v_color"></div>
+    </div>
+
+    <div class="sec"><span class="n">03</span><h2>Scope of Work</h2><span class="ln"></span><span class="hint">Work to be performed · parts to be sourced · diagnostics requested</span></div>
+    <div class="box scope">
+      <textarea name="scope" aria-label="Scope of work"></textarea>
+      <div class="csp bh"><label class="lbl">Customer-Supplied Parts (if any)</label></div>
+      <textarea class="csp" name="csp" aria-label="Customer-supplied parts" style="border-top:0"></textarea>
+    </div>
+
+    <div class="disc">
+      <div class="d">
+        <div class="t">Parts to Be Installed <span class="ref">· C.R.S. § 42-9-107</span></div>
+        <p>Check all that apply. The Customer consents to installation of the parts condition(s) checked.</p>
+        <div class="checks">
+          <span class="ck"><input type="checkbox" name="p_oem">New OEM</span>
+          <span class="ck"><input type="checkbox" name="p_aft">New Aftermarket</span>
+          <span class="ck"><input type="checkbox" name="p_used">Used / Reconditioned / Rebuilt / JDM Import</span>
+        </div>
+      </div>
+      <div class="d">
+        <div class="t">Return of Replaced Parts <span class="ref">· C.R.S. §§ 42-9-104(2)(a)(III), 42-9-109</span></div>
+        <p><strong>The Customer is entitled to the return of replaced parts if requested now, at authorization</strong> — except body shop repair parts and exchanged or warranty parts (presented for examination only, not returned) and airbag / SRS components (which cannot be returned).</p>
+        <div class="checks">
+          <span class="ck"><input type="checkbox" name="rp_yes"><strong>Yes</strong>, return replaced parts</span>
+          <span class="ck"><input type="checkbox" name="rp_no"><strong>No</strong>, dispose of replaced parts</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec"><span class="n">04</span><h2>Cost Estimate &amp; Authorization</h2><span class="ln"></span></div>
+    <div class="two">
+      <div>
+        <table class="est">
+          <thead><tr><th>Item</th><th class="amt">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Parts</td><td class="amt"><div class="money">$<input type="text" class="amt-in" name="amt_parts" inputmode="decimal" aria-label="Parts amount"></div></td></tr>
+            <tr><td>Labor</td><td class="amt"><div class="money">$<input type="text" class="amt-in" name="amt_labor" inputmode="decimal" aria-label="Labor amount"></div></td></tr>
+            <tr><td>Diagnostic / Inspection</td><td class="amt"><div class="money">$<input type="text" class="amt-in" name="amt_diag" inputmode="decimal" aria-label="Diagnostic amount"></div></td></tr>
+            <tr><td>Shop Supplies / Misc.</td><td class="amt"><div class="money">$<input type="text" class="amt-in" name="amt_shop" inputmode="decimal" aria-label="Shop supplies amount"></div></td></tr>
+            <tr><td>Tax (if applicable)</td><td class="amt"><div class="money">$<input type="text" class="amt-in" name="amt_tax" inputmode="decimal" aria-label="Tax amount"></div></td></tr>
+            <tr class="total"><td>ESTIMATED TOTAL</td><td class="amt"><div class="money">$<input type="text" id="amt_total" name="amt_total" inputmode="decimal" aria-label="Estimated total"></div></td></tr>
+          </tbody>
+        </table>
+        <p class="est-note">If teardown is required to prepare this estimate, any reassembly charge if repairs are declined, and the cost of expendable items normally destroyed by disassembly, are included in the amounts above. (C.R.S. § 42-9-104(2)(c))</p>
+      </div>
+      <div>
+        <div class="panel">
+          <div class="t">Authorization to Exceed Estimate <span class="ref">· C.R.S. §§ 42-9-105, 42-9-106</span></div>
+          <p>If the actual cost of repairs is expected to exceed the Estimated Total (or any subsequent authorized estimate) by more than <strong>10% of that estimate or $25.00, whichever is less</strong>, JDM Hotness will contact the Customer at the phone number or email listed above before proceeding. The Customer must approve the revised estimate (in person, verbally, or by text/email) before any work exceeding that threshold is performed. Each approval is recorded in the Additional Authorization Log on page 2. If the Customer cannot be reached, work will be paused until approval is obtained.</p>
+        </div>
+        <div class="panel pay" style="margin-bottom:0">
+          <div class="t">Payment Terms</div>
+          <p>Payment is due in full upon completion of the work and before the vehicle is released.</p>
+          <p style="margin-top:3px">Accepted payment methods:</p>
+          <div class="methods">Zelle <i>·</i> Venmo <i>·</i> Apple Cash</div>
+        </div>
+      </div>
+    </div>
+
+  <div class="footer"><span>JDM HOTNESS · 2411 Sinton Rd, Colorado Springs, CO 80907 · (785) 640-0687</span><span class="pg">Work Order &amp; Service Authorization · Page 1 of 3</span></div>
+</section>
+
+<!-- ======================= PAGE 2 ======================= -->
+<section class="page" id="p2">
+  <div class="page-body">
+    <div class="runhead"><span class="brand">JDM <span class="h">HOTNESS</span></span><span class="rt rh-fields"><span>Work Order # <input type="text" name="p2_wo" class="mirror-wo"></span><span>Customer <input type="text" name="p2_cust" class="mirror-cust" style="width:1.9in"></span></span></div>
+    <div class="sec"><span class="n">05</span><h2>Terms &amp; Conditions</h2><span class="ln"></span></div>
+    <div class="terms">
+      <div class="cl"><h3><span class="num">1.</span>Work Performed As-Is</h3><p>All work is performed as-is unless otherwise agreed upon in writing. JDM Hotness makes no warranties, express or implied, regarding parts or labor, except where a specific warranty is provided in writing as part of this work order or by a parts manufacturer.</p></div>
+      <div class="cl"><h3><span class="num">2.</span>Customer-Supplied Parts</h3><p>If the Customer supplies parts for the work, JDM Hotness is not responsible for the fit, function, quality, or warranty of those parts. Labor performed on Customer-supplied parts is not warrantied.</p></div>
+      <div class="cl"><h3><span class="num">3.</span>Additional Work</h3><p>JDM Hotness will not perform work beyond the Scope of Work without Customer authorization. If additional issues are discovered during the work, the Customer will be contacted before any additional work is performed (see Authorization to Exceed Estimate on page 1).</p></div>
+      <div class="cl"><h3><span class="num">4.</span>Diagnostic &amp; Teardown Fees</h3><p>Diagnostic time is billable whether or not the Customer chooses to proceed with the recommended repairs. If disassembly is needed to diagnose the vehicle or prepare an estimate, the estimate will show the cost of reassembly if the Customer elects not to proceed, and the cost of expendable items normally destroyed by disassembly. No disassembly that would prevent restoring the unit to its former condition will be undertaken unless the Customer has been informed of that fact in writing on this work order and consents. If repairs are declined and reassembly is requested, the vehicle will be reassembled for the disclosed reassembly charge; if the Customer declines reassembly, the vehicle may be returned disassembled.</p></div>
+      <div class="cl"><h3><span class="num">5.</span>Vehicle Storage &amp; Mechanic’s Lien</h3><p>Vehicles should be picked up within seven (7) days after the Customer is notified that the work is completed, unless other arrangements are made in writing. Any storage charge applies only as agreed in the separate written Storage Fee Policy Agreement (page 3), as required by C.R.S. §§ 42-9-104 and 42-9-106. Vehicles left beyond thirty (30) days from the date of completion may be subject to Colorado’s Possessory Mechanic’s Lien laws (C.R.S. § 38-20-101 et seq.), including but not limited to the right to sell the vehicle to recover unpaid charges, authorized storage fees, and related costs.</p></div>
+      <div class="cl"><h3><span class="num">6.</span>Limitation of Liability</h3><p>JDM Hotness is not liable for damage to the vehicle caused by pre-existing conditions, hidden defects, or the failure of parts not installed by JDM Hotness. To the extent permitted by law, the Customer’s recovery for any claim arising from this work order is limited to the amount actually paid by the Customer for the work performed. Nothing in this work order waives any right the Customer has under the Colorado Motor Vehicle Repair Act.</p></div>
+      <div class="cl"><h3><span class="num">7.</span>Personal Property</h3><p>JDM Hotness is not responsible for personal property left in the vehicle. The Customer is encouraged to remove valuables prior to drop-off.</p></div>
+      <div class="cl"><h3><span class="num">8.</span>Authorization to Operate Vehicle</h3><p>The Customer authorizes JDM Hotness, its employees, and agents to operate the vehicle on streets, highways, or elsewhere for the purpose of testing, inspection, or delivery, at the Customer’s risk.</p></div>
+      <div class="cl"><h3><span class="num">9.</span>Special-Order / Overseas Parts &amp; Aged or Classic Vehicle Hardware</h3><p>Deposits on special-order, overseas, or imported parts are non-refundable once the parts have been ordered. International shipping, customs clearance, and supplier lead times are outside the shop’s control and may affect the Expected Completion Date; the Customer will be notified of any change as required by law. Older and classic vehicles may have pre-existing seized, corroded, or brittle fasteners, hoses, plastics, and wiring that can break during careful, ordinary service. Replacement of such parts is additional work and will be authorized by the Customer before it is performed.</p></div>
+    </div>
+
+    <div class="sec"><span class="n">06</span><h2>Additional Authorization Log</h2><span class="ln"></span><span class="hint">Shop use · C.R.S. §§ 42-9-104(1)(c), 42-9-105</span></div>
+    <table class="log">
+      <colgroup><col style="width:9%"><col style="width:7%"><col style="width:13%"><col style="width:14%"><col style="width:15%"><col style="width:14%"><col style="width:28%"></colgroup>
+      <thead><tr><th>Date</th><th>Time</th><th>Method<br>(In-Person / Phone / Text / Email)</th><th>Phone / Contact</th><th>Authorized By (Customer)</th><th>Received By (Shop)</th><th>Description &amp; New Total</th></tr></thead>
+      <tbody>
+        <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+        <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+              </tbody>
+    </table>
+    <p class="log-note">Record here any oral or written consent to additional charges or a revised estimate, any estimate communicated after teardown, and any notice of or consent to a changed completion date.</p>
+
+    <div class="sec"><span class="n">07</span><h2>Notice of Completion Log</h2><span class="ln"></span><span class="hint">Shop use · C.R.S. § 42-9-106(2)</span></div>
+    <table class="log">
+      <colgroup><col style="width:14%"><col style="width:11%"><col style="width:22%"><col style="width:18%"><col style="width:20%"><col style="width:15%"></colgroup>
+      <thead><tr><th>Completion Notified — Date</th><th>Time</th><th>Method (In-Person / Phone / Text / Email)</th><th>Phone / Contact</th><th>Person Notified</th><th>Notified By (Shop)</th></tr></thead>
+      <tbody>
+        <tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+      </tbody>
+    </table>
+
+    <div class="sec"><span class="n">08</span><h2>Authorization Signatures</h2><span class="ln"></span></div>
+    <div class="sig">
+      <div class="t">Customer Authorization &amp; Signature</div>
+      <p>By signing below, I authorize JDM Hotness to perform the work described in the Scope of Work for the estimated cost shown. I acknowledge that I have read and agree to the Terms &amp; Conditions of this work order, including the as-is nature of the work, the authorization to exceed the estimate by up to 10% of the estimate or $25.00, whichever is less, without further approval, the payment terms, and the storage and mechanic’s lien provisions.</p>
+      <div class="siggrid">
+        <div><div class="sigline"><input type="text" name="p2_sig"></div><div class="sigcap">Customer Signature</div></div>
+        <div><div class="sigline"><input type="text" name="p2_name"></div><div class="sigcap">Printed Name</div></div>
+        <div><div class="sigline"><input type="text" name="p2_sigdate"></div><div class="sigcap">Date</div></div>
+        <div><div class="sigline"><input type="text" name="p2_shop"></div><div class="sigcap">Shop / Authorized Representative Signature</div></div>
+        <div><div class="sigline"><input type="text" name="p2_shopname"></div><div class="sigcap">Printed Name</div></div>
+        <div><div class="sigline"><input type="text" name="p2_shopdate"></div><div class="sigcap">Date</div></div>
+      </div>
+      <p class="copy">The Customer is entitled to a copy of this signed work order and written estimate. JDM Hotness retains the work order, or a legible copy, for at least three (3) years. (C.R.S. § 42-9-104(2)(a))</p>
+    </div>
+
+    <div class="sig optional" style="margin-top:9px">
+      <div class="t" style="font-size:8.2pt">Work Completed — Customer Acceptance <span style="font-family:var(--mono);font-size:6.6pt;color:var(--grey);letter-spacing:.08em">(Optional)</span></div>
+      <p>By signing below, I acknowledge that the work described above has been completed to my satisfaction and that I have received the vehicle in acceptable condition.</p>
+      <div class="siggrid">
+        <div><div class="sigline"><input type="text" name="acc_sig"></div><div class="sigcap">Customer Signature (Completion)</div></div>
+        <div><div class="sigline"><input type="text" name="acc_parts"></div><div class="sigcap">Replaced Parts Received (Initial)</div></div>
+        <div><div class="sigline"><input type="text" name="acc_date"></div><div class="sigcap">Date</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>JDM HOTNESS · 2411 Sinton Rd, Colorado Springs, CO 80907 · (785) 640-0687</span><span class="pg">Work Order &amp; Service Authorization · Page 2 of 3</span></div>
+</section>
+
+<!-- ======================= PAGE 3 ======================= -->
+<section class="page" id="p3">
+  <div class="page-body">
+    <header class="mast">
+      <div>
+        <div class="brand" style="font-size:24pt">JDM <span class="h">HOTNESS</span></div>
+      </div>
+      <div class="contact">
+        2411 Sinton Rd, Colorado Springs, CO 80907<br>
+        <span class="ph">(785) 640-0687</span>
+      </div>
+    </header>
+    <div class="tag">JDM Vehicle Specialist &nbsp;·&nbsp; Repair &nbsp;·&nbsp; Maintenance &nbsp;·&nbsp; Diesel &nbsp;·&nbsp; Inspection &nbsp;·&nbsp; Parts Sourcing</div>
+    <div class="rule"></div>
+    <div class="sep-banner"><span>Separate Written Agreement · Detach from Work Order</span><span class="r">C.R.S. §§ 42-9-104(2)(a)(II) &amp; 42-9-106(2)</span></div>
+
+    <div class="st-title">
+      <h1>STORAGE FEE POLICY AGREEMENT</h1>
+      <div class="sub">Standalone agreement · separate from any other repair document</div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr 1.5fr">
+      <div class="f"><label>Work Order #</label><input type="text" name="st_wo" class="mirror-wo"></div>
+      <div class="f"><label>Date of Agreement</label><input type="text" name="st_date"></div>
+    </div>
+    <div class="grid" style="grid-template-columns:1.5fr 1fr;border-top:0">
+      <div class="f"><label>Customer Name</label><input type="text" name="st_cust" class="mirror-cust"></div>
+      <div class="f"><label>Customer Phone</label><input type="text" name="st_phone" class="mirror-phone"></div>
+    </div>
+    <div class="grid" style="grid-template-columns:1.6fr 1.2fr 1fr;border-top:0">
+      <div class="f"><label>Vehicle (Year / Make / Model)</label><input type="text" name="st_veh" class="mirror-veh"></div>
+      <div class="f"><label>VIN / Chassis #</label><input type="text" name="st_vin" class="mirror-vin"></div>
+      <div class="f"><label>License Plate / State</label><input type="text" name="st_plate" class="mirror-plate"></div>
+    </div>
+
+    <div class="stat-eyebrow"><span>Colorado Storage Fee Statute</span><span>C.R.S. § 42-9-106(2)</span></div>
+    <div class="statutory">
+      <h2>Storage Fee Policy</h2>
+      <p>A storage fee may not be charged unless a written agreement, separate from any other repair document, for an amount is reached. A storage fee may be charged, beginning on the fourth day, if a motor vehicle is not removed within three days after the customer is notified that repairs have been completed, excluding Saturdays, Sundays, legal holidays, and any days the repair facility is closed for business.</p>
+      <div class="cite">Required statutory notice · C.R.S. § 42-9-106(2)</div>
+    </div>
+
+    <div class="rate">
+      <span class="rl">Agreed Daily Storage Rate</span>
+      <span class="rv">$ <input type="text" name="st_rate" aria-label="Daily storage rate"> / day</span>
+      <span class="rn">Amount to be filled in and agreed upon at the time of signing. The daily rate is charged for each day storage accrues.</span>
+    </div>
+
+    <div class="st-terms">
+      <div class="cl"><h3><span class="num">1.</span>Seven-Day Courtesy Grace Period</h3><p>Colorado law permits storage charges to begin on the fourth day after the Customer is notified that repairs have been completed (excluding Saturdays, Sundays, legal holidays, and days the shop is closed). As a courtesy, JDM Hotness extends this period: <strong>no storage fee will be charged if the vehicle is picked up within seven (7) days after the Customer is notified that the work is completed.</strong> After that 7-day period, storage accrues at the daily rate stated above, unless other arrangements are made in writing.</p></div>
+      <div class="cl"><h3><span class="num">2.</span>Estimate Not Authorized</h3><p>Storage charges may also accrue if the Customer does not authorize repairs within the period provided by C.R.S. § 42-9-104(2)(a)(II) after an estimate is communicated, subject to the same 7-day courtesy grace period described above.</p></div>
+      <div class="cl"><h3><span class="num">3.</span>Notice of Completion</h3><p>The date, time, manner, contact, and person receiving the notice of completion are recorded on the related work order identified above. (C.R.S. § 42-9-106(2))</p></div>
+      <div class="cl"><h3><span class="num">4.</span>Mechanic’s Lien</h3><p>Vehicles left beyond thirty (30) days from the date of completion may be subject to Colorado’s Possessory Mechanic’s Lien laws (C.R.S. § 38-20-101 et seq.), including the right to sell the vehicle to recover unpaid repair charges, storage fees, and related costs. If the shop chooses to sell the vehicle under that law, storage charges are assessed in accordance with C.R.S. § 38-20-109.</p></div>
+      <div class="cl"><h3><span class="num">5.</span>Payment &amp; Release</h3><p>Accrued storage fees, together with all authorized repair charges, are payable before the vehicle is released. Accepted payment methods: Zelle · Venmo · Apple Cash.</p></div>
+    </div>
+
+    <div class="ack">By signing below, the Customer acknowledges that they have read this Storage Fee Policy Agreement, including the Storage Fee Policy notice above, and agree to the daily storage rate written above. This agreement is separate from the work order and any other repair document. The Customer is entitled to a copy of this signed agreement.</div>
+
+    <div class="sig">
+      <div class="t">Agreement Signatures</div>
+      <div class="siggrid" style="margin-top:8px">
+        <div><div class="sigline"><input type="text" name="st_sig"></div><div class="sigcap">Customer Signature</div></div>
+        <div><div class="sigline"><input type="text" name="st_name"></div><div class="sigcap">Printed Name</div></div>
+        <div><div class="sigline"><input type="text" name="st_sigdate"></div><div class="sigcap">Date</div></div>
+        <div><div class="sigline"><input type="text" name="st_shop"></div><div class="sigcap">Shop / Authorized Representative Signature</div></div>
+        <div><div class="sigline"><input type="text" name="st_shopname"></div><div class="sigcap">Printed Name</div></div>
+        <div><div class="sigline"><input type="text" name="st_shopdate"></div><div class="sigcap">Date</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>JDM HOTNESS · 2411 Sinton Rd, Colorado Springs, CO 80907 · (785) 640-0687</span><span class="pg">Storage Fee Policy Agreement · Page 3 of 3</span></div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  // Auto-sum the Cost Estimate
+  var amts = Array.prototype.slice.call(document.querySelectorAll('.amt-in'));
+  var total = document.getElementById('amt_total');
+  function num(v){ var n = parseFloat(String(v).replace(/[^0-9.\-]/g,'')); return isNaN(n) ? 0 : n; }
+  function fmt(n){ return n.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function recalc(){
+    var any = amts.some(function(i){ return i.value.trim() !== ''; });
+    var s = amts.reduce(function(a,i){ return a + num(i.value); }, 0);
+    total.value = any ? fmt(s) : '';
+  }
+  amts.forEach(function(i){ i.addEventListener('input', recalc); });
+  amts.forEach(function(i){ i.addEventListener('blur', function(){ if(i.value.trim()!==''){ i.value = fmt(num(i.value)); } recalc(); }); });
+
+  // Mirror identifying fields onto pages 2 and 3
+  function bind(srcSel, cls, fn){
+    var src = document.querySelector(srcSel);
+    if(!src) return;
+    var sync = function(){ document.querySelectorAll(cls).forEach(function(t){ t.value = fn ? fn() : src.value; }); };
+    src.addEventListener('input', sync);
+  }
+  bind('[name=wo]', '.mirror-wo');
+  bind('[name=wodate]', '.mirror-date');
+  bind('[name=cust_name]', '.mirror-cust');
+  bind('[name=cust_phone]', '.mirror-phone');
+  bind('[name=v_vin]', '.mirror-vin');
+  bind('[name=v_plate]', '.mirror-plate');
+  var veh = function(){ return ['v_year','v_make','v_model'].map(function(n){ return document.querySelector('[name='+n+']').value.trim(); }).filter(Boolean).join(' '); };
+  ['v_year','v_make','v_model'].forEach(function(n){ bind('[name='+n+']', '.mirror-veh', veh); });
+
+  document.getElementById('clearBtn').addEventListener('click', function(){
+    if(!confirm('Clear all entries on this form?')) return;
+    document.querySelectorAll('input').forEach(function(i){ if(i.type==='checkbox') i.checked=false; else i.value=''; });
+    document.querySelectorAll('textarea').forEach(function(t){ t.value=''; });
+  });
+})();
+</script>
+</body>
+</html>
