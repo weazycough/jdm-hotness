@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne+Mono&family=M+PLUS+Rounded+1c:wght@400;500;700&family=Noto+Sans+JP:wght@400;700;900&family=Press+Start+2P&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=M+PLUS+Rounded+1c:wght@400;500;700&family=Noto+Sans+JP:wght@400;700;900&family=Press+Start+2P&family=DotGothic16&display=swap"
     rel="stylesheet"
   />
 
@@ -33,8 +33,8 @@
       --silver:     #b6b6bd;
       --bone:       #ececea;
       --grey:       #6b6b73;
-      --display:    'Bebas Neue', 'Impact', sans-serif;
-      --mono:       'Syne Mono', 'Courier New', monospace;
+      --display:    'Archivo Black', Impact, sans-serif;
+      --mono:       'Space Mono', 'Courier New', monospace;
       --body:       'M PLUS Rounded 1c', system-ui, sans-serif;
       --jp:         'Noto Sans JP', sans-serif;
       --nav-h:      72px;
@@ -413,17 +413,258 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+  
+    /* ============================================================
+       RETRO JAPANESE ARCADE PASS (preview)
+       ============================================================ */
+    :root {
+      --pixel:    'Press Start 2P', monospace;
+      --pixel-jp: 'DotGothic16', 'Noto Sans JP', sans-serif;
+      --notch: polygon(
+        0 2px, 2px 2px, 2px 0,
+        calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px,
+        100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%,
+        2px 100%, 2px calc(100% - 2px), 0 calc(100% - 2px));
+    }
+
+    /* ---- 7. Solid dark navbar (no frosted glass) ---- */
+    .nav {
+      background: #0a0a0b;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    /* ---- 1. Pixel UI typography ---- */
+    .nav-link {
+      font-family: var(--pixel);
+      font-size: .62rem;
+      letter-spacing: .04em;
+      padding: 12px 4px;
+    }
+    .nav-link::before { font-family: var(--pixel-jp); font-size: 10px; right: -12px; }
+    .nav-back { font-family: var(--pixel); font-size: .62rem; letter-spacing: .04em; }
+    .stage-tag {
+      font-family: var(--pixel);
+      font-size: .66rem;
+      letter-spacing: .08em;
+      align-items: center;
+    }
+    .stage-tag .ja, .hero-badge .ja, .hero-rule .stage, .footer .ja, .hud-ribbon .ja,
+    .error-rule .stage, .success-rule .stage {
+      font-family: var(--pixel-jp) !important;
+      font-weight: 400;
+    }
+    .hero-rule .stage { font-size: .95rem; letter-spacing: .12em; }
+    .hero-badge, .badge {
+      font-family: var(--pixel);
+      font-size: .58rem;
+      letter-spacing: .08em;
+      line-height: 1.6;
+    }
+    .hud-ribbon {
+      font-family: var(--pixel);
+      font-size: .56rem;
+      letter-spacing: .06em;
+      line-height: 1.9;
+      border: 2px solid rgba(236,236,234,.35);
+    }
+    .hud-ribbon b { font-weight: 400; }
+    .scroll-cue { font-family: var(--pixel); font-size: .5rem; letter-spacing: .2em; }
+    .hero-cta-row .secondary { font-family: var(--pixel); font-size: .58rem; letter-spacing: .08em; }
+    .spec-sheet::before, .about-cta::before, .form-wrap::before, .routes-card::before,
+    .contact-featured::before {
+      font-family: var(--pixel);
+      font-size: .5rem;
+      letter-spacing: .06em;
+      line-height: 1.6;
+    }
+    .spec-row dt { font-family: var(--pixel); font-size: .5rem; letter-spacing: .04em; }
+
+    /* Buttons & drawer: pixel labels */
+    .cta-est, .nav-cta, .drawer .drawer-cta, .drawer .drawer-cta-primary,
+    .action-btn, .btn-solid, .btn-line, .form-submit {
+      font-family: var(--pixel);
+      font-size: .66rem;
+      letter-spacing: .04em;
+      line-height: 1.5;
+    }
+    .nav-cta { font-size: .56rem; padding: 11px 14px; gap: 9px; }
+    .drawer a:not(.drawer-cta):not(.drawer-cta-primary) {
+      font-family: var(--pixel);
+      font-size: .68rem;
+      letter-spacing: .04em;
+    }
+    .drawer a .ja { font-family: var(--pixel-jp); font-weight: 400; font-size: .8rem; }
+    .cta-est .ja, .drawer .drawer-cta-primary .ja,
+    .btn-solid .ja, .btn-line .ja, .form-submit .ja {
+      font-family: var(--pixel-jp);
+      font-weight: 400;
+      font-size: .9rem;
+    }
+
+    /* ---- 4. Nav Instagram button: hard-shadow arcade button ---- */
+    .nav-cta {
+      background: transparent;
+      color: #fff;
+      border: 2px solid transparent;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .nav-cta:hover, .nav-cta:focus-visible { color: #fff; border-color: transparent; outline: none; }
+    .drawer .drawer-cta { border: 2px solid var(--red); box-shadow: 4px 4px 0 rgba(236,236,234,.85); }
+
+    /* ---- 4. Footer credit hover: back on palette ---- */
+    .footer .credit a:hover, .footer .credit a:focus-visible {
+      color: var(--bone);
+      text-shadow: 0 0 8px var(--red-glow), 0 0 2px var(--red);
+    }
+
+    /* ---- 6. Pixel-notched corners on buttons.
+       The button face is painted on a pseudo-element that carries the
+       2px-step notch clip; the button itself is not clipped, so its hard
+       offset shadow (filter: drop-shadow) follows the notched silhouette. */
+    .cta-est, .form-submit, .btn-solid, .btn-line, .action-btn, .nav-cta {
+      position: relative;
+      isolation: isolate;
+    }
+    .cta-est, .form-submit, .btn-solid, .action-btn.primary {
+      background: transparent !important;
+      border-color: transparent !important;
+    }
+    .btn-line, .action-btn.secondary { background: transparent; border-color: transparent; }
+    .cta-est::before, .form-submit::before, .btn-solid::before, .btn-line::before,
+    .action-btn::before, .nav-cta::before {
+      content: '' !important;
+      position: absolute;
+      inset: 0;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: auto; height: auto;
+      z-index: -1;
+      display: block;
+      opacity: 1;
+      transform: none;
+      background: var(--red);
+      border: 2px solid var(--red) !important;
+      clip-path: var(--notch);
+      transition: background .2s ease, border-color .2s ease;
+      pointer-events: none;
+    }
+    .nav-cta::after { display: none; }
+    .btn-line::before, .action-btn.secondary::before { background: transparent !important; border-color: var(--bone) !important; }
+    .btn-line:hover::before, .action-btn.secondary:hover::before { border-color: var(--red) !important; }
+
+    .nav-cta { box-shadow: none; filter: drop-shadow(4px 4px 0 var(--bone)); }
+    .nav-cta:hover, .nav-cta:focus-visible {
+      transform: translate(-2px, -2px);
+      box-shadow: none;
+      filter: drop-shadow(6px 6px 0 var(--bone));
+    }
+    .nav-cta:hover::before, .nav-cta:focus-visible::before { background: var(--red-deep) !important; border-color: var(--red-deep) !important; }
+    .nav-cta:active { transform: translate(2px, 2px); filter: drop-shadow(1px 1px 0 var(--bone)); }
+
+    .cta-est:hover, .cta-est:focus-visible, .form-submit:hover, .form-submit:focus-visible,
+    .action-btn.primary:hover, .btn-solid:hover {
+      box-shadow: none;
+      filter: drop-shadow(5px 5px 0 var(--bone)) drop-shadow(0 0 14px var(--red-glow));
+    }
+    .cta-est:hover::before, .cta-est:focus-visible::before,
+    .form-submit:hover::before, .action-btn.primary:hover::before, .btn-solid:hover::before {
+      background: var(--red-deep); border-color: var(--red-deep) !important;
+    }
+    .cta-est:active, .form-submit:active { box-shadow: none; filter: none; }
+    .cta-est.outline::before { background: transparent !important; border-color: var(--bone) !important; }
+    .cta-est.outline:hover::before { background: var(--red) !important; border-color: var(--red) !important; }
+    .action-btn.secondary:hover, .btn-line:hover { box-shadow: none; filter: drop-shadow(4px 4px 0 var(--red-deep)); }
+    .form-submit:focus-visible, .nav-cta:focus-visible, .cta-est:focus-visible { outline: 2px solid var(--bone); outline-offset: 4px; }
+    @media (max-width: 720px) {
+      .about-cta .cta-est { border-color: transparent !important; }
+      .about-cta .cta-est::before { background: rgba(210,13,36,.10) !important; border-color: var(--red) !important; }
+      .about-cta .cta-est:hover::before, .about-cta .cta-est:focus-visible::before,
+      .about-cta .cta-est:active::before { background: rgba(210,13,36,.22) !important; border-color: var(--red) !important; }
+      .about-cta .cta-est:hover, .about-cta .cta-est:focus-visible, .about-cta .cta-est:active {
+        box-shadow: none;
+        filter: drop-shadow(5px 5px 0 var(--bone)) drop-shadow(0 0 14px var(--red-glow));
+      }
+    }
+
+    /* ---- 8. Dial back stacked patterns on light sections ---- */
+    .about::before, .faq::before {
+      background-image:
+        linear-gradient(rgba(10,10,11,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10,10,11,.018) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    @media (max-width: 1100px) {
+      .nav-links { gap: 14px; }
+      .nav-link { font-size: .56rem; }
+      .nav-cta { font-size: .5rem; padding: 10px 10px; }
+    }
+    @media (max-width: 720px) {
+      .stage-tag { font-size: .56rem; letter-spacing: .04em; }
+      .hud-ribbon { font-size: .5rem; }
+      .cta-est, .form-submit { font-size: .6rem; }
+    }
+
+
+    /* step cards, work-order panel, video cards: crisper arcade frames */
+    .process-step { border: 2px solid rgba(236,236,234,.32); clip-path: var(--notch); }
+    .process-step .step-num, .process-step .step-label,
+    .form-section-head .num, .video-section-head .num, .video-section-head .count,
+    .video-label .reel, .video-label .src, .route-list .step {
+      font-family: var(--pixel);
+      letter-spacing: .04em;
+    }
+    .process-step .step-num { font-size: .8rem; margin-bottom: 10px; }
+    .process-step .step-label { font-size: .56rem; }
+    .form-section-head .num, .video-section-head .num { font-size: .95rem; }
+    .form-section-head .ja, .video-section-head .ja, .form-label .ja { font-family: var(--pixel-jp); font-weight: 400; }
+    .form-label { font-family: var(--pixel); font-size: .58rem; letter-spacing: .04em; line-height: 1.7; }
+    .form-label .opt, .form-label .req { font-family: var(--mono); }
+    .form-wrap { border: 2px dashed var(--red); }
+    .video-card { border-width: 2px; }
+    .routes-card { border: 2px solid rgba(236,236,234,.28); box-shadow: none; filter: drop-shadow(8px 8px 0 var(--red)); }
+
+    @media (max-width: 720px) {
+      .form-label { font-size: .54rem; }
+    }
+
+    /* 404 / received: HUD sits in normal flow, clear of the fixed nav */
+    /* ---- v2: Archivo Black with synthetic slant + stretch (replaces Bebas Neue) ---- */
+    .slant { display: inline-block; transform: skewX(-10deg) scaleX(1.06); transform-origin: left center; }
+    .slant-c { transform-origin: center center; }
+    .stage-tag .num, .spec-sheet h3, .service h4, .about-cta-text h3, .contact-featured h3,
+    .ch-text .value, .page-head h1, .video-section-head h2, .form-section-head h2,
+    .guarantee-copy strong, .routes-card h3, .next-card h3, .next-list .step {
+      transform: skewX(-10deg) scaleX(1.06);
+      transform-origin: left center;
+    }
+    .stage-tag .num, .ch-text .value, .guarantee-copy strong, .next-list .step { display: inline-block; }
+    .hero-title { font-size: clamp(3rem, 10.2vw, 9.6rem); line-height: .92; letter-spacing: -.01em; }
+    .about h2, .projects h2, .faq h2, .contact h2 { font-size: clamp(2.1rem, 5.2vw, 4.2rem); line-height: 1; }
+    .brand .slant { padding-right: .12em; }
+
+    .error-title, .success-title { font-size: clamp(2.3rem, 6.6vw, 4.8rem); line-height: .98; }
+
+    /* ---- v8: tighter nav logo + edge-aligned nav ---- */
+    .nav .nav-inner {
+      width: 100%;
+      max-width: none;
+      padding-left: clamp(16px, 2vw, 32px);
+      padding-right: clamp(16px, 2vw, 32px);
+    }
+    .brand { letter-spacing: -.01em; }
+
   </style>
 </head>
 <body>
 
-  <a class="skip-link" href="#main">SKIP TO CONTENT</a>
+  <a class="skip-link" href="#main"><span class="slant">SKIP TO CONTENT</span></a>
 
   <nav class="nav" aria-label="Primary">
     <div class="container nav-inner">
       <a href="/" class="brand" aria-label="JDM Hotness — Home">
         <span class="mark"><span>走</span></span>
-        JDM&nbsp;HOTNESS
+        <span class="slant">JDM&nbsp;HOTNESS</span>
       </a>
       <a href="/" class="nav-back">← BACK&nbsp;HOME</a>
     </div>
@@ -441,7 +682,7 @@
         <span class="badge">SHOP STATUS · REQUEST RECEIVED</span>
 
         <h1 class="success-title">
-          REQUEST<br><em>RECEIVED</em>
+          <span class="slant slant-c">REQUEST<br><em>RECEIVED</em></span>
         </h1>
 
         <div class="success-rule">

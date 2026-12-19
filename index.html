@@ -64,7 +64,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne+Mono&family=M+PLUS+Rounded+1c:wght@400;500;700&family=Noto+Sans+JP:wght@400;700;900&family=Press+Start+2P&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=M+PLUS+Rounded+1c:wght@400;500;700&family=Noto+Sans+JP:wght@400;700;900&family=Press+Start+2P&family=DotGothic16&display=swap"
     rel="stylesheet"
   />
 
@@ -86,8 +86,8 @@
       --bone:       #ececea;
       --paper:      #f4f3ef;
 
-      --display:    'Bebas Neue', 'Impact', sans-serif;
-      --mono:       'Syne Mono', 'Courier New', monospace;
+      --display:    'Archivo Black', Impact, sans-serif;
+      --mono:       'Space Mono', 'Courier New', monospace;
       --body:       'M PLUS Rounded 1c', system-ui, sans-serif;
       --jp:         'Noto Sans JP', sans-serif;
 
@@ -497,18 +497,6 @@
     }
     .kanji-rail span { display: inline-block; }
 
-    /* Corner brackets framing the hero */
-    .corner {
-      position: absolute;
-      width: 40px; height: 40px;
-      border: 2px solid var(--red);
-      opacity: .9;
-    }
-    .corner.tl { top: calc(var(--nav-h) + 28px); left: 28px; border-right: 0; border-bottom: 0; }
-    .corner.tr { top: calc(var(--nav-h) + 28px); right: 28px; border-left: 0; border-bottom: 0; }
-    .corner.bl { bottom: 28px; left: 28px; border-right: 0; border-top: 0; }
-    .corner.br { bottom: 28px; right: 28px; border-left: 0; border-top: 0; }
-
     .hero-content {
       position: relative;
       z-index: 3;
@@ -575,19 +563,14 @@
     }
     .pipe { color: var(--red); padding: 0 .35em; }
 
-    /* Watermark slot */
+    /* Watermark slot — full-bleed hero background */
     .watermark-slot {
       position: absolute;
-      /* Sits just clear of the vertical kanji rail. Derived from the rail's
-         own offset + its column width (~1.7x its font-size) + a 26px gap, so
-         the clearance holds at every desktop width instead of drifting. */
-      right: calc(clamp(12px, 3vw, 36px) + clamp(10px, 1vw, 13px) * 1.7 + 12px);
-      bottom: clamp(20px, 3vw, 60px);
-      width: clamp(420px, 52vw, 760px);
-      max-height: calc(100vh - var(--nav-h) - 100px);
-      aspect-ratio: 1 / 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      opacity: .55;
+      opacity: .52;
       mix-blend-mode: screen;
       z-index: 2;
     }
@@ -603,7 +586,8 @@
     .watermark-slot img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
+      object-position: center 62%;
     }
 
     /* Scroll cue */
@@ -1049,7 +1033,7 @@
       letter-spacing: .06em;
       color: var(--bone);
       white-space: nowrap;
-      overflow: hidden;
+      overflow: visible;
       text-overflow: ellipsis;
     }
 
@@ -1419,15 +1403,7 @@
       /* Shrink the brand on mobile so "JDM HOTNESS" fits comfortably even
          while the display font is still loading (fallback is Impact). */
       .brand { font-size: 1.2rem; gap: 8px; min-width: 0; }
-      .brand .mark { width: 24px; height: 24px; font-size: 12px; }
-      .corner.tl, .corner.bl { left: 14px; }
-      .corner.tr, .corner.br { right: 14px; }
-      .corner { width: 28px; height: 28px; }
-      /* Raised the hero watermark (was bottom: 90px) so it sits above the
-         centered hero content and no longer interferes with the
-         "GET AN ESTIMATE" button on phones. */
-      .watermark-slot { right: 18px; bottom: 230px; width: 310px; }
-      .hero-badge { font-size: .72rem; }
+      .brand .mark { width: 24px; height: 24px; font-size: 12px; }      .hero-badge { font-size: .72rem; }
       .services { grid-template-columns: 1fr; }
       .service,
       .service:nth-child(4),
@@ -1699,6 +1675,548 @@
       .faq-list { grid-template-columns: 1fr; gap: 14px; }
       .faq-item summary { font-size: .95rem; padding: 16px 42px 16px 16px; }
       .faq-answer { padding: 0 16px 18px; }
+    }
+
+  
+    /* ============================================================
+       RETRO JAPANESE ARCADE PASS (preview)
+       ============================================================ */
+    :root {
+      --pixel:    'Press Start 2P', monospace;
+      --pixel-jp: 'DotGothic16', 'Noto Sans JP', sans-serif;
+      --notch: polygon(
+        0 2px, 2px 2px, 2px 0,
+        calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px,
+        100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%,
+        2px 100%, 2px calc(100% - 2px), 0 calc(100% - 2px));
+    }
+
+    /* ---- 7. Solid dark navbar (no frosted glass) ---- */
+    .nav {
+      background: #0a0a0b;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    /* ---- 1. Pixel UI typography ---- */
+    .nav-link {
+      font-family: var(--pixel);
+      font-size: .62rem;
+      letter-spacing: .04em;
+      padding: 12px 4px;
+    }
+    .nav-link::before { font-family: var(--pixel-jp); font-size: 10px; right: -12px; }
+    .nav-back { font-family: var(--pixel); font-size: .62rem; letter-spacing: .04em; }
+    .stage-tag {
+      font-family: var(--pixel);
+      font-size: .66rem;
+      letter-spacing: .08em;
+      align-items: center;
+    }
+    .stage-tag .ja, .hero-badge .ja, .hero-rule .stage, .footer .ja, .hud-ribbon .ja,
+    .error-rule .stage, .success-rule .stage {
+      font-family: var(--pixel-jp) !important;
+      font-weight: 400;
+    }
+    .hero-rule .stage { font-size: .95rem; letter-spacing: .12em; }
+    .hero-badge, .badge {
+      font-family: var(--pixel);
+      font-size: .58rem;
+      letter-spacing: .08em;
+      line-height: 1.6;
+    }
+    .hud-ribbon {
+      font-family: var(--pixel);
+      font-size: .56rem;
+      letter-spacing: .06em;
+      line-height: 1.9;
+      border: 2px solid rgba(236,236,234,.35);
+    }
+    .hud-ribbon b { font-weight: 400; }
+    .scroll-cue { font-family: var(--pixel); font-size: .5rem; letter-spacing: .2em; }
+    .hero-cta-row .secondary { font-family: var(--pixel); font-size: .58rem; letter-spacing: .08em; }
+    .spec-sheet::before, .about-cta::before, .form-wrap::before, .routes-card::before,
+    .contact-featured::before {
+      font-family: var(--pixel);
+      font-size: .5rem;
+      letter-spacing: .06em;
+      line-height: 1.6;
+    }
+    .spec-row dt { font-family: var(--pixel); font-size: .5rem; letter-spacing: .04em; }
+
+    /* Buttons & drawer: pixel labels */
+    .cta-est, .nav-cta, .drawer .drawer-cta, .drawer .drawer-cta-primary,
+    .action-btn, .btn-solid, .btn-line, .form-submit {
+      font-family: var(--pixel);
+      font-size: .66rem;
+      letter-spacing: .04em;
+      line-height: 1.5;
+    }
+    .nav-cta { font-size: .56rem; padding: 11px 14px; gap: 9px; }
+    .drawer a:not(.drawer-cta):not(.drawer-cta-primary) {
+      font-family: var(--pixel);
+      font-size: .68rem;
+      letter-spacing: .04em;
+    }
+    .drawer a .ja { font-family: var(--pixel-jp); font-weight: 400; font-size: .8rem; }
+    .cta-est .ja, .drawer .drawer-cta-primary .ja,
+    .btn-solid .ja, .btn-line .ja, .form-submit .ja {
+      font-family: var(--pixel-jp);
+      font-weight: 400;
+      font-size: .9rem;
+    }
+
+    /* ---- 4. Nav Instagram button: hard-shadow arcade button ---- */
+    .nav-cta {
+      background: transparent;
+      color: #fff;
+      border: 2px solid transparent;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .nav-cta:hover, .nav-cta:focus-visible { color: #fff; border-color: transparent; outline: none; }
+    .drawer .drawer-cta { border: 2px solid var(--red); box-shadow: 4px 4px 0 rgba(236,236,234,.85); }
+
+    /* ---- 4. Footer credit hover: back on palette ---- */
+    .footer .credit a:hover, .footer .credit a:focus-visible {
+      color: var(--bone);
+      text-shadow: 0 0 8px var(--red-glow), 0 0 2px var(--red);
+    }
+
+    /* ---- 6. Pixel-notched corners on buttons.
+       The button face is painted on a pseudo-element that carries the
+       2px-step notch clip; the button itself is not clipped, so its hard
+       offset shadow (filter: drop-shadow) follows the notched silhouette. */
+    .cta-est, .form-submit, .btn-solid, .btn-line, .action-btn, .nav-cta {
+      position: relative;
+      isolation: isolate;
+    }
+    .cta-est, .form-submit, .btn-solid, .action-btn.primary {
+      background: transparent !important;
+      border-color: transparent !important;
+    }
+    .btn-line, .action-btn.secondary { background: transparent; border-color: transparent; }
+    .cta-est::before, .form-submit::before, .btn-solid::before, .btn-line::before,
+    .action-btn::before, .nav-cta::before {
+      content: '' !important;
+      position: absolute;
+      inset: 0;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: auto; height: auto;
+      z-index: -1;
+      display: block;
+      opacity: 1;
+      transform: none;
+      background: var(--red);
+      border: 2px solid var(--red) !important;
+      clip-path: var(--notch);
+      transition: background .2s ease, border-color .2s ease;
+      pointer-events: none;
+    }
+    .nav-cta::after { display: none; }
+    .btn-line::before, .action-btn.secondary::before { background: transparent !important; border-color: var(--bone) !important; }
+    .btn-line:hover::before, .action-btn.secondary:hover::before { border-color: var(--red) !important; }
+
+    .nav-cta { box-shadow: none; filter: drop-shadow(4px 4px 0 var(--bone)); }
+    .nav-cta:hover, .nav-cta:focus-visible {
+      transform: translate(-2px, -2px);
+      box-shadow: none;
+      filter: drop-shadow(6px 6px 0 var(--bone));
+    }
+    .nav-cta:hover::before, .nav-cta:focus-visible::before { background: var(--red-deep) !important; border-color: var(--red-deep) !important; }
+    .nav-cta:active { transform: translate(2px, 2px); filter: drop-shadow(1px 1px 0 var(--bone)); }
+
+    .cta-est:hover, .cta-est:focus-visible, .form-submit:hover, .form-submit:focus-visible,
+    .action-btn.primary:hover, .btn-solid:hover {
+      box-shadow: none;
+      filter: drop-shadow(5px 5px 0 var(--bone)) drop-shadow(0 0 14px var(--red-glow));
+    }
+    .cta-est:hover::before, .cta-est:focus-visible::before,
+    .form-submit:hover::before, .action-btn.primary:hover::before, .btn-solid:hover::before {
+      background: var(--red-deep); border-color: var(--red-deep) !important;
+    }
+    .cta-est:active, .form-submit:active { box-shadow: none; filter: none; }
+    .cta-est.outline::before { background: transparent !important; border-color: var(--bone) !important; }
+    .cta-est.outline:hover::before { background: var(--red) !important; border-color: var(--red) !important; }
+    .action-btn.secondary:hover, .btn-line:hover { box-shadow: none; filter: drop-shadow(4px 4px 0 var(--red-deep)); }
+    .form-submit:focus-visible, .nav-cta:focus-visible, .cta-est:focus-visible { outline: 2px solid var(--bone); outline-offset: 4px; }
+    @media (max-width: 720px) {
+      .about-cta .cta-est { border-color: transparent !important; }
+      .about-cta .cta-est::before { background: rgba(210,13,36,.10) !important; border-color: var(--red) !important; }
+      .about-cta .cta-est:hover::before, .about-cta .cta-est:focus-visible::before,
+      .about-cta .cta-est:active::before { background: rgba(210,13,36,.22) !important; border-color: var(--red) !important; }
+      .about-cta .cta-est:hover, .about-cta .cta-est:focus-visible, .about-cta .cta-est:active {
+        box-shadow: none;
+        filter: drop-shadow(5px 5px 0 var(--bone)) drop-shadow(0 0 14px var(--red-glow));
+      }
+    }
+
+    /* ---- 8. Dial back stacked patterns on light sections ---- */
+    .about::before, .faq::before {
+      background-image:
+        linear-gradient(rgba(10,10,11,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10,10,11,.018) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    @media (max-width: 1100px) {
+      .nav-links { gap: 14px; }
+      .nav-link { font-size: .56rem; }
+      .nav-cta { font-size: .5rem; padding: 10px 10px; }
+    }
+    @media (max-width: 720px) {
+      .stage-tag { font-size: .56rem; letter-spacing: .04em; }
+      .hud-ribbon { font-size: .5rem; }
+      .cta-est, .form-submit { font-size: .6rem; }
+    }
+
+    /* ================= INDEX: arcade extras ================= */
+
+    /* ---- 3. Service cards: arcade menu ---- */
+    .services { gap: 26px 24px; }
+    .service {
+      background: transparent;
+      border: 0;
+      isolation: isolate;
+      padding: 30px 26px 28px;
+      filter: drop-shadow(6px 6px 0 var(--ink));
+      transition: transform .25s ease, filter .25s ease;
+    }
+    .service::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: #fff;
+      border: 2px solid var(--ink);
+      clip-path: var(--notch);
+      transition: border-color .25s ease;
+    }
+    .service::before {
+      font-family: var(--pixel);
+      font-size: 1rem;
+      opacity: .28;
+      top: 16px; right: 18px;
+    }
+    .service .ja { font-family: var(--pixel-jp); font-weight: 400; font-size: .95rem; }
+    .service h4 { padding-left: 0; transition: padding-left .2s ease; }
+    .service h4::before {
+      content: '\25B6';
+      display: inline-block;
+      width: 0;
+      overflow: hidden;
+      color: var(--red);
+      font-size: .8em;
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: width .2s ease, opacity .2s ease, transform .2s ease, margin .2s ease;
+      vertical-align: 2px;
+    }
+    .service:hover, .service:focus-within {
+      transform: translate(-3px, -3px);
+      filter: drop-shadow(6px 6px 0 var(--red));
+    }
+    .service:hover::after { border-color: var(--red); }
+    .service:hover h4::before { width: 1em; margin-right: .45em; opacity: 1; transform: translateX(0); }
+
+    /* spec sheet / next-step panels: crisp 2px frame + notched hard shadow */
+    .spec-sheet, .about-cta {
+      border: 2px solid var(--ink);
+      box-shadow: none;
+      filter: drop-shadow(10px 10px 0 var(--red));
+    }
+    .spec-sheet h3 { font-family: var(--display); }
+
+    /* ---- 2. Projects gallery: car-select screen ---- */
+    .gallery { gap: 26px 22px; }
+    .card {
+      background: transparent;
+      border: 0;
+      overflow: visible;
+      transition: transform .3s cubic-bezier(.2,.7,.2,1), filter .3s ease;
+      filter: drop-shadow(5px 5px 0 rgba(236,236,234,.28));
+    }
+    .card .frame {
+      border: 2px solid #8a8a92;
+      clip-path: var(--notch);
+      transition: border-color .25s ease;
+    }
+    .card .slot {
+      position: absolute;
+      top: 10px; left: 10px;
+      z-index: 2;
+      font-family: var(--pixel);
+      font-size: .6rem;
+      line-height: 1;
+      color: var(--bone);
+      background: rgba(10,10,11,.85);
+      border: 2px solid #8a8a92;
+      padding: 6px 7px 5px;
+      pointer-events: none;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .card .nameplate {
+      position: absolute;
+      left: 2px; right: 2px; bottom: 2px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px 10px;
+      background: rgba(10,10,11,.88);
+      border-top: 2px solid #8a8a92;
+      font-family: var(--pixel);
+      font-size: .6rem;
+      letter-spacing: .04em;
+      line-height: 1.5;
+      color: var(--bone);
+      pointer-events: none;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .card .nameplate .cur {
+      color: var(--red);
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity .2s ease, transform .2s ease;
+      flex: 0 0 auto;
+    }
+    .card .nameplate .np-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card .nameplate .np-ja {
+      margin-left: auto;
+      font-family: var(--pixel-jp);
+      font-size: .8rem;
+      color: var(--red);
+      flex: 0 0 auto;
+    }
+    .card:hover, .card:focus-within {
+      transform: translate(-3px, -3px);
+      filter: drop-shadow(6px 6px 0 var(--red)) drop-shadow(0 0 14px var(--red-glow));
+    }
+    .card:hover .frame, .card:focus-within .frame { border-color: var(--red); }
+    .card:hover .nameplate, .card:focus-within .nameplate { border-top-color: var(--red); background: rgba(10,10,11,.95); }
+    .card:hover .slot, .card:focus-within .slot { background: var(--red); border-color: var(--red); color: #fff; }
+    .card:hover .nameplate .cur, .card:focus-within .nameplate .cur { opacity: 1; transform: translateX(0); }
+    .card-open:focus-visible { outline: 3px solid var(--red); outline-offset: -5px; }
+
+    /* select-screen header readout */
+    .select-hud {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-family: var(--pixel);
+      font-size: .58rem;
+      letter-spacing: .06em;
+      color: var(--silver);
+      line-height: 1.8;
+    }
+    .select-hud b { color: var(--red); font-weight: 400; }
+    .select-hud .ja { font-family: var(--pixel-jp); color: var(--bone); font-size: .85rem; }
+
+    /* ---- 3. FAQ rows: arcade menu ---- */
+    .faq-col { gap: 18px; }
+    .faq-item {
+      border: 0;
+      background: transparent;
+      overflow: visible;
+      isolation: isolate;
+      transition: filter .2s ease;
+    }
+    /* notched face lives on ::after so the hard shadow (filter) isn't clipped */
+    .faq-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: #fff;
+      border: 2px solid var(--ink);
+      clip-path: var(--notch);
+      transition: border-color .2s ease;
+      pointer-events: none;
+    }
+    .faq-item[open]::after { border-color: var(--red); }
+    .faq-item:hover { filter: drop-shadow(5px 5px 0 var(--ink)); }
+    .faq-item[open] { box-shadow: none; filter: drop-shadow(5px 5px 0 var(--red)); }
+    .faq-item summary {
+      padding: 18px 22px 18px 46px;
+      font-family: var(--body);
+    }
+    .faq-item summary::after {
+      content: '\25B6';
+      right: auto;
+      left: 18px;
+      font-family: var(--body);
+      font-size: .85rem;
+      color: var(--ink);
+      transition: transform .2s ease, color .2s ease;
+    }
+    .faq-item:hover summary::after { color: var(--red); }
+    .faq-item[open] summary::after { content: '\25B6'; transform: translateY(-50%) rotate(90deg); color: var(--red); }
+    .faq-answer { padding: 0 22px 20px 46px; }
+
+    /* contact channel buttons: crisp frame */
+    .ch-btn { border: 2px solid rgba(236,236,234,.3); clip-path: var(--notch); }
+    .ch-text .label { font-family: var(--pixel); font-size: .5rem; letter-spacing: .08em; }
+
+    @media (max-width: 960px) {
+    }
+    @media (max-width: 720px) {
+      .hero .scroll-cue { display: none; }
+      .card .nameplate { font-size: .55rem; padding: 10px 12px 9px; }
+      .spec-sheet, .about-cta { filter: drop-shadow(6px 6px 0 var(--red)); }
+      .faq-item summary { padding: 16px 16px 16px 40px; }
+      .faq-item summary::after { left: 15px; }
+      .faq-answer { padding: 0 16px 18px 40px; }
+    }
+
+    .nav-cta { white-space: nowrap; }
+
+    /* Retro pass: pixel-font nav is wider, so switch to the hamburger menu below 900px */
+    @media (max-width: 900px) and (min-width: 721px) {
+      .nav-links, .nav-cta-wrap { display: none; }
+      .hamburger { display: block; }
+      .nav-inner { grid-template-columns: minmax(0, 1fr) auto; }
+    }
+
+    /* ---- v2: Archivo Black with synthetic slant + stretch (replaces Bebas Neue) ---- */
+    .slant { display: inline-block; transform: skewX(-10deg) scaleX(1.06); transform-origin: left center; }
+    .slant-c { transform-origin: center center; }
+    .stage-tag .num, .spec-sheet h3, .service h4, .about-cta-text h3, .contact-featured h3,
+    .ch-text .value, .page-head h1, .video-section-head h2, .form-section-head h2,
+    .guarantee-copy strong, .routes-card h3, .next-card h3, .next-list .step {
+      transform: skewX(-10deg) scaleX(1.06);
+      transform-origin: left center;
+    }
+    .stage-tag .num, .ch-text .value, .guarantee-copy strong, .next-list .step { display: inline-block; }
+    .hero-title { font-size: clamp(3rem, 10.2vw, 9.6rem); line-height: .92; letter-spacing: -.01em; }
+    .about h2, .projects h2, .faq h2, .contact h2 { font-size: clamp(2.1rem, 5.2vw, 4.2rem); line-height: 1; }
+    .brand .slant { padding-right: .12em; }
+    /* v2: keep contact-card values (e.g. the email) fully visible in the wider Archivo Black */
+    .ch-text .value { font-size: 1.05rem; letter-spacing: .02em; }
+    @media (max-width: 1100px) and (min-width: 961px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 820px) and (min-width: 721px) { .contact-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 420px) { .ch-text .value { font-size: .9rem; } }
+    @media (max-width: 370px) { .ch-text .value { font-size: .82rem; } }
+    @media (max-width: 345px) { .ch-btn { padding-left: 14px; padding-right: 14px; gap: 12px; } .ch-text .value { font-size: .76rem; } }
+
+    /* ---- v4: hero title on one line across the top, with the weazycough-style black layer ---- */
+    .hero { align-items: flex-start; }
+    .hero .hero-content { padding-top: clamp(56px, 8vh, 84px); }
+    .hero-title {
+      white-space: nowrap;
+      font-size: clamp(2rem, 10.6vw, 13rem);
+      line-height: 1;
+      text-shadow: none;
+    }
+    /* Black outline + black hard shadow + red hard shadow behind it, adapted from
+       the weazycough.com hero title (#title-pixel-shadow). Sizes scale with the font. */
+    .hero-title .slant {
+      --ht-px: max(2px, round(0.045em, 1px));   /* hard shadow step */
+      --ht-ol: max(1px, round(0.022em, 1px));   /* black outline thickness */
+      filter:
+        drop-shadow(var(--ht-ol) 0 0 #000) drop-shadow(calc(var(--ht-ol) * -1) 0 0 #000)
+        drop-shadow(0 var(--ht-ol) 0 #000) drop-shadow(0 calc(var(--ht-ol) * -1) 0 #000)
+        drop-shadow(var(--ht-px) var(--ht-px) 0 #000)
+        drop-shadow(var(--ht-px) var(--ht-px) 0 #000)
+        drop-shadow(var(--ht-px) var(--ht-px) 0 var(--red-deep))
+        drop-shadow(var(--ht-px) var(--ht-px) 0 var(--red-deep));
+    }
+    .hero .hero-rule { margin-top: clamp(22px, 3.5vh, 36px); }
+    @media (max-width: 720px) {
+      .hero .hero-content { padding-top: 48px; }
+      .hero-title { font-size: 10.1vw; }
+      .hero .hero-rule { margin-top: 28px; }
+    }
+
+    /* ---- v7: narrow lower-left copy tucked left of red car + stacked lower-right buttons ---- */
+    .hero .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: calc(100vh - var(--nav-h));
+      padding-top: clamp(44px, 6vh, 72px);
+      padding-bottom: clamp(48px, 6.5vh, 72px);
+    }
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      width: 100%;
+    }
+    .hero-copy {
+      max-width: 245px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, .96);
+    }
+    .hero .hero-rule {
+      margin: 0 0 10px;
+    }
+    .hero-copy .hero-rule .stage {
+      font-size: clamp(.92rem, 1.05vw, 1.05rem);
+      letter-spacing: .08em;
+    }
+    .hero-copy .hero-sub {
+      margin: 0;
+      font-size: clamp(1.06rem, 1.35vw, 1.28rem);
+      line-height: 1.5;
+    }
+    .hero-bottom .hero-cta-row {
+      margin-top: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-end;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .hero-bottom .hero-cta-row .secondary {
+      text-shadow: 0 2px 12px rgba(0, 0, 0, .96);
+    }
+    @media (max-width: 960px) {
+      .hero-copy {
+        max-width: 340px;
+      }
+      .hero-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+      }
+      .hero-bottom .hero-cta-row {
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+    }
+    @media (max-width: 720px) {
+      .hero .hero-content {
+        min-height: calc(92vh - var(--nav-h));
+        padding-top: 38px;
+        padding-bottom: 44px;
+      }
+      .hero-copy {
+        max-width: 100%;
+      }
+      .hero .hero-rule { margin: 0 0 8px; }
+    }
+
+    /* ---- v8: larger hero estimate button + tighter nav logo + edge-aligned nav ---- */
+    .nav .nav-inner {
+      width: 100%;
+      max-width: none;
+      padding-left: clamp(16px, 2vw, 32px);
+      padding-right: clamp(16px, 2vw, 32px);
+    }
+    .brand { letter-spacing: -.01em; }
+    .hero .cta-est {
+      font-size: .88rem;
+      letter-spacing: .08em;
+      padding: 18px 32px;
+      gap: 14px;
+    }
+    .hero .cta-est .arr { font-size: 1.15rem; }
+    @media (max-width: 720px) {
+      .hero .cta-est {
+        font-size: .74rem;
+        padding: 16px 24px;
+      }
     }
 
   </style>
@@ -2247,14 +2765,14 @@
 </head>
 <body>
 
-  <a class="skip-link" href="#main">SKIP TO CONTENT</a>
+  <a class="skip-link" href="#main"><span class="slant">SKIP TO CONTENT</span></a>
 
   <!-- ================= NAV ================= -->
   <nav class="nav" aria-label="Primary">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="JDM Hotness — Home">
         <span class="mark"><span>走</span></span>
-        JDM&nbsp;HOTNESS
+        <span class="slant">JDM&nbsp;HOTNESS</span>
       </a>
 
       <div class="nav-links" role="menubar">
@@ -2335,12 +2853,6 @@
       <span>峠 ・ 走り屋 ・ 改造 ・ ドリフト ・ 国産車</span>
     </div>
 
-    <!-- Corner brackets -->
-    <div class="corner tl" aria-hidden="true"></div>
-    <div class="corner tr" aria-hidden="true"></div>
-    <div class="corner bl" aria-hidden="true"></div>
-    <div class="corner br" aria-hidden="true"></div>
-
     <!-- Watermark slot (user will swap in image) -->
     <div class="watermark-slot" id="watermark">
       <img src="images/herowatermark.jpg" alt="" width="1400" height="1120" decoding="async">
@@ -2352,31 +2864,33 @@
            and the schema all already say. It is read aloud by screen readers
            and indexed normally. -->
       <h1 class="hero-title reveal">
-        JDM<br>HOTNESS<span class="vh"> &mdash; JDM and right-hand-drive import repair, maintenance, diesel service and parts sourcing in Colorado Springs, Colorado</span>
+        <span class="slant">JDM&nbsp;HOTNESS</span><span class="vh"> &mdash; JDM and right-hand-drive import repair, maintenance, diesel service and parts sourcing in Colorado Springs, Colorado</span>
       </h1>
 
-      <div class="hero-rule reveal d1">
-        <span class="stage">ジェイディーエム・ホットネス</span>
-      </div>
+      <div class="hero-bottom">
+        <div class="hero-copy">
+          <div class="hero-rule reveal d1">
+            <span class="stage">ジェイディーエム・ホットネス</span>
+          </div>
 
-      <p class="hero-sub reveal d2">
-        <strong>Japanese Domestic Market vehicle specialist</strong><br>
-        Repair <span class="pipe">/</span> Maintenance <span class="pipe">/</span> Parts Sourcing
-      </p>
+          <p class="hero-sub reveal d2">
+            <strong>Japanese Domestic Market vehicle specialist</strong><br>
+            Repair&nbsp;<span class="pipe">/</span> Maintenance&nbsp;<span class="pipe">/</span> Parts&nbsp;Sourcing
+          </p>
+        </div>
 
-      <div class="hero-cta-row reveal d3">
-        <a class="cta-est" href="/estimate">
-          GET AN ESTIMATE
-          <span class="ja">見積</span>
-          <span class="arr">→</span>
-        </a>
-        <a class="secondary" href="#contact">OR CONTACT US ↓</a>
+        <div class="hero-cta-row reveal d3">
+          <a class="cta-est" href="/estimate">
+            GET AN ESTIMATE
+            <span class="arr">→</span>
+          </a>
+          <a class="secondary" href="#contact">OR CONTACT US ↓</a>
+        </div>
       </div>
     </div>
 
     <div class="scroll-cue" aria-hidden="true">SCROLL</div>
   </header>
-
   <!-- ================= ABOUT ================= -->
   <section class="about" id="about">
     <div class="container">
@@ -2388,7 +2902,7 @@
 
       <div class="about-grid">
         <div>
-          <h2 class="reveal d1">ABOUT<br><em>JDM HOTNESS</em></h2>
+          <h2 class="reveal d1"><span class="slant">ABOUT<br><em>JDM HOTNESS</em></span></h2>
           <p class="lede reveal d2">
             Built by enthusiasts, for enthusiasts. We live and breathe Japanese Domestic Market machinery <span class="pipe">/</span> from sporty kei cars to burly off-roaders.
           </p>
@@ -2454,7 +2968,6 @@
       </div>
     </div>
   </section>
-
   <!-- ================= PROJECTS ================= -->
   <section class="projects" id="projects">
     <div class="container">
@@ -2465,7 +2978,12 @@
       </div>
 
       <div class="projects-head">
-        <h2 class="reveal d1">PROJECTS<br><em>GALLERY</em></h2>
+        <h2 class="reveal d1"><span class="slant">PROJECTS<br><em>GALLERY</em></span></h2>
+        <div class="select-hud reveal d2" aria-hidden="true">
+          <span><b>&#9654;</b>&nbsp;CAR SELECT</span>
+          <span><b>12</b>&nbsp;ENTRIES</span>
+          <span class="ja">&#36984;&#25246;</span>
+        </div>
       </div>
 
       <div class="gallery">
@@ -2473,6 +2991,8 @@
           <div class="frame">
             <img src="images/r32pose.jpg" alt="Nissan Skyline R32 posed for a photo"
                  width="1440" height="960" loading="lazy" decoding="async">
+            <span class="slot" aria-hidden="true">01</span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">R32 SKYLINE</span><span class="np-ja">R32</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: Nissan Skyline R32 posed for a photo"></button>
           </div>
@@ -2482,6 +3002,8 @@
           <div class="frame">
             <img src="images/mr2.jpg" alt="Toyota MR2"
                  width="1400" height="1050" loading="lazy" decoding="async">
+            <span class="slot" aria-hidden="true">02</span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">TOYOTA MR2</span><span class="np-ja">MR2</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: Toyota MR2"></button>
           </div>
@@ -2491,6 +3013,8 @@
           <div class="frame">
             <img src="images/firetruck.jpg" alt="Japanese import fire truck"
                  width="1234" height="1400" loading="lazy" decoding="async">
+            <span class="slot" aria-hidden="true">03</span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">JDM FIRE TRUCK</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: Japanese import fire truck"></button>
           </div>
@@ -2500,6 +3024,8 @@
           <div class="frame">
             <img src="images/evo3.jpg" alt="Mitsubishi Lancer Evolution III"
                  width="1400" height="1117" loading="lazy" decoding="async">
+            <span class="slot" aria-hidden="true">04</span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">EVO III</span><span class="np-ja">EVO</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: Mitsubishi Lancer Evolution III"></button>
           </div>
@@ -2509,6 +3035,8 @@
           <div class="frame">
             <img src="images/r32rb.jpg" alt="RB engine bay of a Nissan Skyline R32"
                  width="1400" height="933" loading="lazy" decoding="async">
+            <span class="slot" aria-hidden="true">05</span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">R32 RB ENGINE BAY</span><span class="np-ja">RB</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: RB engine bay of a Nissan Skyline R32"></button>
           </div>
@@ -2518,6 +3046,8 @@
           <div class="frame">
             <img src="images/v8tinker.jpg" alt="V8 engine being worked on in the shop"
                  width="1120" height="1400" loading="lazy" decoding="async">
+            <span class="slot" aria-hidden="true">06</span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">V8 ENGINE BUILD</span><span class="np-ja">V8</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: V8 engine being worked on in the shop"></button>
           </div>
@@ -2527,6 +3057,8 @@
           <div class="frame">
             <img src="images/az1overlook.jpg" alt="Mazda AZ-1 parked at a mountain overlook"
                  width="1400" height="1015" loading="lazy" decoding="async">
+            <span class="slot" aria-hidden="true">07</span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">MAZDA AZ-1</span><span class="np-ja">AZ-1</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: Mazda AZ-1 parked at a mountain overlook"></button>
           </div>
@@ -2536,6 +3068,8 @@
           <div class="frame">
             <img src="images/ontop.jpg" alt="JDM import parked on high ground"
                  width="1400" height="1379" loading="lazy" decoding="async">
+            <span class="slot" aria-hidden="true">08</span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">JDM IMPORT ON HIGH GROUND</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: JDM import parked on high ground"></button>
           </div>
@@ -2545,6 +3079,8 @@
           <div class="frame">
             <img src="images/threewide.jpg" alt="Three JDM imports lined up three wide"
                  width="1050" height="1400" loading="lazy" decoding="async">
+            <span class="slot" aria-hidden="true">09</span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">THREE WIDE</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: Three JDM imports lined up three wide"></button>
           </div>
@@ -2554,6 +3090,8 @@
           <div class="frame">
             <img src="images/mitsu.jpg" alt="Mitsubishi JDM import"
                  width="1397" height="1400" loading="lazy" decoding="async">
+            <span class="slot" aria-hidden="true">10</span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">MITSUBISHI IMPORT</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: Mitsubishi JDM import"></button>
           </div>
@@ -2563,6 +3101,8 @@
           <div class="frame">
             <img src="images/beat.jpg" alt="Honda Beat kei roadster"
                  width="1050" height="1400" loading="lazy" decoding="async">
+            <span class="slot" aria-hidden="true">11</span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">HONDA BEAT</span><span class="np-ja">BEAT</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: Honda Beat kei roadster"></button>
           </div>
@@ -2572,6 +3112,8 @@
           <div class="frame">
             <img src="images/zuki.jpg" alt="Suzuki JDM import"
                  width="1358" height="1400" loading="lazy" decoding="async">
+            <span class="slot" aria-hidden="true">12</span>
+            <span class="nameplate" aria-hidden="true"><span class="cur">&#9654;</span><span class="np-name">SUZUKI IMPORT</span></span>
             <button type="button" class="card-open"
                     aria-label="View larger: Suzuki JDM import"></button>
           </div>
@@ -2579,8 +3121,6 @@
       </div>
     </div>
   </section>
-
-
   <!-- ================= FAQ ================= -->
   <section class="faq" id="faq">
     <div class="container">
@@ -2590,7 +3130,7 @@
         STAGE&nbsp;THREE&nbsp;/&nbsp;FAQ
       </div>
 
-      <h2 class="reveal d1">COMMON<br><em>QUESTIONS</em></h2>
+      <h2 class="reveal d1"><span class="slant">COMMON<br><em>QUESTIONS</em></span></h2>
       <p class="lede reveal d2">
         The things people ask before they bring an import in. If yours isn't here, call the shop or send an estimate request.
       </p>
@@ -2677,7 +3217,7 @@
         FINAL&nbsp;STAGE&nbsp;/&nbsp;CONNECT
       </div>
 
-      <h2 class="reveal d1">GET<br><em>IN TOUCH</em></h2>
+      <h2 class="reveal d1"><span class="slant">GET<br><em>IN TOUCH</em></span></h2>
       <p class="lede reveal d2">
         Reach out for repair quotes, maintenance scheduling, or to track down that part you've been hunting for. Give us a ring, or send an email.
       </p>
