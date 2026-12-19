@@ -1939,19 +1939,29 @@
       opacity: .28;
       top: 16px; right: 18px;
     }
-    .service .ja { font-family: var(--pixel-jp); font-weight: 400; font-size: .95rem; }
-    .service h4 { padding-left: 0; transition: padding-left .2s ease; }
-    .service h4::before {
-      content: '\25B6';
+    .service-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      margin: 0 0 10px;
+      padding-right: 26px;
+    }
+    .service .ja {
       display: inline-block;
-      width: 0;
-      overflow: hidden;
-      color: var(--red);
-      font-size: .8em;
-      opacity: 0;
-      transform: translateX(-6px);
-      transition: width .2s ease, opacity .2s ease, transform .2s ease, margin .2s ease;
-      vertical-align: 2px;
+      font-family: var(--pixel-jp);
+      font-weight: 400;
+      font-size: .95rem;
+      line-height: 1;
+      margin-bottom: 0;
+      flex: 0 0 auto;
+    }
+    .service h4 {
+      margin: 0;
+      padding-left: 0;
+      line-height: 1.15;
+      font-size: 1.3rem;
+      letter-spacing: .05em;
     }
     .service:hover, .service:focus-within {
       transform: translate(-3px, -3px);
@@ -1962,7 +1972,6 @@
       filter: drop-shadow(6px 6px 0 var(--red));
     }
     .service:hover::after { border-color: var(--red); }
-    .service:hover h4::before { width: 1em; margin-right: .45em; opacity: 1; transform: translateX(0); }
 
     /* spec sheet / next-step panels: crisp 2px frame + notched hard shadow */
     .spec-sheet, .about-cta {
@@ -3157,28 +3166,38 @@
 
         <div class="services">
           <article class="service reveal d1" data-num="01">
-            <span class="ja">整備</span>
-            <h4>REPAIR</h4>
+            <div class="service-head">
+              <span class="ja">整備</span>
+              <h4>REPAIR</h4>
+            </div>
             <p>Diagnostics and repair for JDM and RHD platforms, by hands that know them inside and out <span class="pipe">/</span> engine, drivetrain, electrical and suspension.</p>
           </article>
           <article class="service reveal d2" data-num="02">
-            <span class="ja">保守</span>
-            <h4>MAINTENANCE</h4>
+            <div class="service-head">
+              <span class="ja">保守</span>
+              <h4>MAINTENANCE</h4>
+            </div>
             <p>Scheduled service, fluids, timing components, and inspection work calibrated to keep your import healthy long-term.</p>
           </article>
           <article class="service reveal d3" data-num="03">
-            <span class="ja">調達</span>
-            <h4>PARTS SOURCING</h4>
+            <div class="service-head">
+              <span class="ja">調達</span>
+              <h4>PARTS SOURCING</h4>
+            </div>
             <p>Hard-to-find OEM and aftermarket components, sourced through trusted networks, including parts most shops can't get.</p>
           </article>
           <article class="service reveal d1" data-num="04">
-            <span class="ja">ディーゼル</span>
-            <h4>DIESEL SERVICE</h4>
+            <div class="service-head">
+              <span class="ja">ディーゼル</span>
+              <h4>DIESEL SERVICE</h4>
+            </div>
             <p>Diesel engine maintenance, repair and tuning. A standing service at the shop, alongside the JDM and RHD import work.</p>
           </article>
           <article class="service reveal d2" data-num="05">
-            <span class="ja">点検</span>
-            <h4>PRE-PURCHASE INSPECTION</h4>
+            <div class="service-head">
+              <span class="ja">点検</span>
+              <h4>PRE-PURCHASE INSPECTION</h4>
+            </div>
             <p>A specialist's mechanical inspection of a JDM or RHD import before you buy it, so you know what you're taking on.</p>
           </article>
         </div>
@@ -3200,7 +3219,7 @@
   </section>
   <!-- ================= PROJECTS ================= -->
   <section class="projects" id="projects">
-    <img class="projects-r32" src="images/r32-projects.png" alt="" aria-hidden="true" width="1016" height="396" decoding="async">
+    <img class="projects-r32" src="images/r32-projects.png" alt="" aria-hidden="true" width="1016" height="419" decoding="async">
     <div class="container">
       <div class="stage-tag reveal">
         <span class="ja">作品</span>
