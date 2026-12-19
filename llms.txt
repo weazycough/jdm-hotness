@@ -50,7 +50,6 @@ The estimate form is a request, not a binding work order. There is no online boo
 ## Pages
 
 - [Home](https://jdmhotness.com/): Overview of the workshop, services, and project gallery, with contact details.
-- [Videos](https://jdmhotness.com/videos): Shop videos — Instagram reels (and, later, YouTube videos) of JDM and RHD imports in the workshop and on the road.
 - [Request an Estimate](https://jdmhotness.com/estimate): Estimate request form covering repair/diagnostics, scheduled maintenance, parts sourcing, diesel engine service, and pre-purchase inspection. Response within 24–48 hours.
 - [About the workshop](https://jdmhotness.com/#about): What the shop specializes in, plus a spec sheet of focus, services, sourcing, approach, and location.
 - [Projects gallery](https://jdmhotness.com/#projects): Photos of customer and shop vehicles, including Nissan Skyline R32, Toyota MR2, Mitsubishi Lancer Evolution III, Mazda AZ-1, Honda Beat, and imported utility vehicles.

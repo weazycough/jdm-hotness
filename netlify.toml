@@ -31,10 +31,8 @@
     # cross-origin ones, and nothing at all when downgrading to HTTP.
     Referrer-Policy = "strict-origin-when-cross-origin"
 
-    # Nothing on this site needs any of these, so nothing gets them — except
-    # the video players on /videos, which get autoplay, encrypted-media and
-    # fullscreen for the Instagram and YouTube (nocookie) embeds only.
-    Permissions-Policy = 'accelerometer=(), autoplay=(self "https://www.instagram.com" "https://www.youtube-nocookie.com"), camera=(), display-capture=(), encrypted-media=(self "https://www.instagram.com" "https://www.youtube-nocookie.com"), fullscreen=(self "https://www.instagram.com" "https://www.youtube-nocookie.com"), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()'
+    # Nothing on this site needs any of these, so nothing gets them.
+    Permissions-Policy = 'accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()'
 
     # Force HTTPS for a year. Remove "preload" if you don't intend to submit
     # the domain to the HSTS preload list — the directive is harmless without
@@ -46,13 +44,7 @@
     #   'unsafe-inline' in script-src is required: every page's JavaScript
     #   lives in an inline <script> block. Swapping to per-script hashes would
     #   mean regenerating this file on every edit, so it is a deliberate
-    #   trade-off rather than an oversight. The only third-party JavaScript is
-    #   Instagram's embed.js on /videos, allowed by exact host below.
-    #
-    #   frame-src allows the two video players on /videos: Instagram reels and
-    #   YouTube via youtube-nocookie.com (the privacy-enhanced player). A
-    #   YouTube embed pasted with the plain youtube.com domain will be blocked
-    #   — switch it to youtube-nocookie.com rather than loosening this.
+    #   trade-off rather than an oversight.
     #
     #   'unsafe-inline' in style-src is required for the inline <style> blocks
     #   and the handful of inline style attributes.
@@ -69,7 +61,7 @@
     # If something on the site stops working after deploying this, comment out
     # the Content-Security-Policy line first — it is the only header here
     # strict enough to break a page.
-    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://www.instagram.com; frame-src https://www.instagram.com https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; frame-src 'none'; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
 
 
 # ---------------------------------------------------------------------------
