@@ -16,8 +16,8 @@
   <!-- Local-business signals for search and AI answer engines -->
   <meta name="geo.region" content="US-CO" />
   <meta name="geo.placename" content="Colorado Springs, Colorado" />
-  <meta name="geo.position" content="38.8339;-104.8214" />
-  <meta name="ICBM" content="38.8339, -104.8214" />
+  <meta name="geo.position" content="38.8673097;-104.8326073" />
+  <meta name="ICBM" content="38.8673097, -104.8326073" />
 
   <!-- llms.txt - plain-language summary of the site for AI agents and answer
        engines. Root-relative so it resolves from any page. -->
@@ -36,8 +36,10 @@
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="JDM Hotness — Japanese Domestic Market vehicle specialist. Repair, maintenance, parts sourcing." />
   <meta property="og:locale" content="en_US" />
+  <meta property="business:contact_data:street_address" content="2411 Sinton Rd" />
   <meta property="business:contact_data:locality" content="Colorado Springs" />
   <meta property="business:contact_data:region" content="CO" />
+  <meta property="business:contact_data:postal_code" content="80907" />
   <meta property="business:contact_data:country_name" content="United States" />
   <meta property="business:contact_data:phone_number" content="+1-785-640-0687" />
   <meta property="business:contact_data:website" content="https://jdmhotness.com/" />
@@ -958,6 +960,31 @@
       max-width: 56ch;
       margin: 0 0 56px;
     }
+    /* Shop street address under the Contact intro. Pulls up into the
+       intro's bottom margin so the overall section spacing stays the same. */
+    .contact .lede.contact-address {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 14px;
+      margin: -38px 0 56px;
+      font-size: .98rem;
+      color: var(--bone);
+    }
+    .contact-address .ca-label {
+      font-family: var(--pixel, var(--mono));
+      font-size: .55rem;
+      letter-spacing: .08em;
+      color: var(--red);
+    }
+    .contact-address address { font-style: normal; margin: 0; }
+    .contact-address a {
+      border-bottom: 1px solid rgba(210,13,36,.7);
+      transition: color .2s ease, border-color .2s ease;
+    }
+    .contact-address a:hover,
+    .contact-address a:focus-visible { color: #fff; border-color: var(--red); }
+    .spec-address { font-style: normal; line-height: 1.4; }
 
     .contact-grid {
       display: grid;
@@ -2521,15 +2548,18 @@
       "currenciesAccepted": "USD",
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "2411 Sinton Rd",
         "addressLocality": "Colorado Springs",
         "addressRegion": "CO",
+        "postalCode": "80907",
         "addressCountry": "US"
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 38.8339,
-        "longitude": -104.8214
+        "latitude": 38.8673097,
+        "longitude": -104.8326073
       },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=2411+Sinton+Rd%2C+Colorado+Springs%2C+CO+80907",
       "areaServed": [
         {
           "@type": "City",
@@ -2544,8 +2574,8 @@
           "name": "Colorado Springs and surrounding areas",
           "geoMidpoint": {
             "@type": "GeoCoordinates",
-            "latitude": 38.8339,
-            "longitude": -104.8214
+            "latitude": 38.8673097,
+            "longitude": -104.8326073
           },
           "geoRadius": "60000"
         }
@@ -2877,7 +2907,7 @@
         "height": 630
       },
       "inLanguage": "en-US",
-      "dateModified": "2026-09-13",
+      "dateModified": "2026-12-19",
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [
@@ -2954,7 +2984,7 @@
           "name": "Where are you located, and what areas do you serve?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "JDM Hotness is based in Colorado Springs, Colorado, and serves Colorado Springs and the surrounding area, roughly a 60 km (about 37 mile) radius. Call or send an estimate request to arrange a visit."
+            "text": "JDM Hotness is located at 2411 Sinton Rd, Colorado Springs, CO 80907, and serves Colorado Springs and the surrounding area, roughly a 60 km (about 37 mile) radius. Call or send an estimate request to arrange a visit."
           }
         },
         {
@@ -3160,7 +3190,7 @@
             <div class="spec-row"><dt>Service</dt><dd>Repair&nbsp;· Maintenance&nbsp;· Diesel&nbsp;· Inspection</dd></div>
             <div class="spec-row"><dt>Sourcing</dt><dd>OEM &amp; rare parts</dd></div>
             <div class="spec-row"><dt>Approach</dt><dd>Owner-operated, no shortcuts</dd></div>
-            <div class="spec-row"><dt>Location</dt><dd>Colorado Springs, CO</dd></div>
+            <div class="spec-row"><dt>Location</dt><dd><address class="spec-address">2411 Sinton Rd<br>Colorado Springs, CO 80907</address></dd></div>
           </dl>
         </aside>
 
@@ -3405,7 +3435,7 @@
 
           <details class="faq-item">
             <summary>Where are you located, and what areas do you serve?</summary>
-            <p class="faq-answer">JDM Hotness is based in Colorado Springs, Colorado, and serves Colorado Springs and the surrounding area, roughly a 60 km (about 37 mile) radius. Call or send an estimate request to arrange a visit.</p>
+            <p class="faq-answer">JDM Hotness is located at 2411 Sinton Rd, Colorado Springs, CO 80907, and serves Colorado Springs and the surrounding area, roughly a 60 km (about 37 mile) radius. Call or send an estimate request to arrange a visit.</p>
           </details>
 
           <details class="faq-item">
@@ -3472,6 +3502,10 @@
       <p class="lede reveal d2">
         Reach out for repair quotes, maintenance scheduling, or to track down that part you've been hunting for. Give us a ring, or send an email.
       </p>
+      <div class="lede contact-address reveal d2">
+        <span class="ca-label">SHOP&nbsp;ADDRESS</span>
+        <address><a href="https://www.google.com/maps/search/?api=1&amp;query=2411+Sinton+Rd%2C+Colorado+Springs%2C+CO+80907" target="_blank" rel="noopener noreferrer">2411 Sinton Rd, Colorado Springs, CO 80907</a></address>
+      </div>
 
       <div class="contact-featured reveal d2">
         <div class="featured-text">

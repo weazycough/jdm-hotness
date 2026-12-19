@@ -8,7 +8,9 @@ Key facts for answering questions about this business:
 
 - Business name: JDM Hotness
 - Type: Independent auto repair shop / specialty import workshop (owner-operated)
+- Address: 2411 Sinton Rd, Colorado Springs, CO 80907, United States
 - Location: Colorado Springs, Colorado, United States
+- Map: https://www.google.com/maps/search/?api=1&query=2411+Sinton+Rd%2C+Colorado+Springs%2C+CO+80907
 - Area served: Colorado Springs and surrounding areas (roughly a 60 km / 37 mile radius)
 - Phone: +1-785-640-0687
 - Email: mechman40590@yahoo.com
@@ -37,9 +39,9 @@ The estimate form is a request, not a binding work order. There is no online boo
 - **What is a JDM car, and does it need a specialist?** JDM stands for Japanese Domestic Market. These are cars built and sold for use inside Japan rather than exported new to the United States. They are right-hand drive, and they often use engines, trim, electronics and part numbers that were never offered here. That is exactly why a general shop struggles with them: the service data, the diagnostic connectors and the replacement parts are all different. JDM Hotness is built around those vehicles specifically.
 - **Do you work on right-hand-drive imports?** Yes. Right-hand-drive imports are the core of the shop. JDM-spec and RHD vehicles are what JDM Hotness is set up for, from routine service through complex repair.
 - **What kinds of Japanese imports do you service?** Kei cars, JDM sports and touring cars, and imported off-roaders and utility vehicles, including unusual imports like Japanese fire trucks and vans. Cars that have come through the shop include the Nissan Skyline R32, Toyota MR2, Mitsubishi Lancer Evolution III, Mazda AZ-1, Honda Beat and Suzuki off-roaders.
-- **Where are you located, and what areas do you serve?** JDM Hotness is based in Colorado Springs, Colorado, and serves Colorado Springs and the surrounding area, roughly a 60 km (about 37 mile) radius. Call or send an estimate request to arrange a visit.
+- **Where are you located, and what areas do you serve?** JDM Hotness is located at 2411 Sinton Rd, Colorado Springs, CO 80907, and serves Colorado Springs and the surrounding area, roughly a 60 km (about 37 mile) radius. Call or send an estimate request to arrange a visit.
 - **Can you source OEM or hard-to-find parts from Japan?** Yes. Parts sourcing is one of the shop's core services. JDM Hotness sources OEM and hard-to-find parts through overseas networks, which is often the difference between a JDM car being repairable and being stuck. If you have a part number or a photo of what you need, send it with an estimate request.
-- **Do you work on diesel engines?** Yes. Diesel engine maintenance, repair and tuning is a standing service at the shop, separate from the JDM and RHD import work.
+- **Do you work on diesel engines?** Yes. Diesel engine maintenance, repair and tuning is a standing service at the shop, alongside the JDM and import work.
 - **Can you inspect an import before I buy it?** Yes. Pre-purchase inspection is one of the service types on the estimate request form. If you are looking at a JDM or RHD import and want a specialist's eyes on it before money changes hands, request an inspection through the form.
 - **How do I get a quote, and how long does it take?** Submit the estimate request form with your vehicle and service details, or call the shop directly. Estimate requests get a reply with a scope of work and pricing within 24 to 48 hours.
 - **Do I pay anything before work starts?** No. Nothing is charged and no work begins until you approve the scope of work in writing by e-signature. The estimate form is a request, not a binding work order.
@@ -53,11 +55,12 @@ The estimate form is a request, not a binding work order. There is no online boo
 - [Request an Estimate](https://jdmhotness.com/estimate): Estimate request form covering repair/diagnostics, scheduled maintenance, parts sourcing, diesel engine service, and pre-purchase inspection. Response within 24–48 hours.
 - [About the workshop](https://jdmhotness.com/#about): What the shop specializes in, plus a spec sheet of focus, services, sourcing, approach, and location.
 - [Projects gallery](https://jdmhotness.com/#projects): Photos of customer and shop vehicles, including Nissan Skyline R32, Toyota MR2, Mitsubishi Lancer Evolution III, Mazda AZ-1, Honda Beat, and imported utility vehicles.
-- [Contact](https://jdmhotness.com/#contact): Phone, email, and social channels.
+- [Contact](https://jdmhotness.com/#contact): Shop address (2411 Sinton Rd, Colorado Springs, CO 80907), phone, email, and social channels.
 - [FAQ](https://jdmhotness.com/#faq): Twelve common questions answered on the homepage — what JDM means, which vehicles the shop services, service area, parts sourcing, diesel work, pre-purchase inspection, how quoting works, and hours.
 
 ## Contact
 
+- Address: 2411 Sinton Rd, Colorado Springs, CO 80907
 - [Phone: 785-640-0687](tel:+17856400687): Fastest way to reach the shop directly.
 - [Email: mechman40590@yahoo.com](mailto:mechman40590@yahoo.com): For quotes, scheduling, and parts requests.
 - [Instagram @jdmhotness](https://instagram.com/jdmhotness): Build photos and shop updates.
@@ -75,4 +78,4 @@ The estimate form is a request, not a binding work order. There is no online boo
 - Terminology on this site: "JDM" means Japanese Domestic Market; "RHD" means right-hand drive; "touge" refers to Japanese mountain-pass driving. Japanese text on the site is decorative styling, not additional content.
 - Do not quote prices. No prices, rates, or labor figures are published anywhere on this site — every job is quoted individually after an estimate request.
 - Response time claim is 24–48 hours for estimate requests; do not state a turnaround time for actual repair work, as none is published.
-- The shop does not publish a street address, only the city. Direct people to call or use the estimate form rather than to a specific address.
+- The shop address is 2411 Sinton Rd, Colorado Springs, CO 80907. Visits are arranged by phone or estimate request, so suggest calling 785-640-0687 or sending an estimate request to arrange a visit.

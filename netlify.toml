@@ -72,3 +72,28 @@
 
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+# ---------------------------------------------------------------------------
+# Internal shop form and its downloadable copies. These are blank paperwork
+# for the shop, not public pages, so keep them out of search results.
+# They are deliberately NOT disallowed in robots.txt: a crawler has to be
+# able to fetch a file to see this noindex header. If robots.txt blocked
+# them, a linked URL could still be indexed without its contents.
+# ---------------------------------------------------------------------------
+[[headers]]
+  for = "/work-order.html"
+
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/JDM-Hotness-Work-Order.pdf"
+
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/JDM-Hotness-Work-Order.docx"
+
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
